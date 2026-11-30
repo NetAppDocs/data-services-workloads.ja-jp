@@ -7224,4 +7224,26 @@
   <block id="357be4e47fe6e7132dca092006062510" category="paragraph"><block ref="357be4e47fe6e7132dca092006062510" category="inline-image-macro-rx" type="image"></block></block>
   <block id="848755f433bd66788db4d5c6e554252d" category="paragraph">これはシステムによって生成されたIDで、お客様のメールアドレスにマッピングされます。*NSS管理*ページの<block ref="6a3f89871d33c6cbc194f4f6a8275a65" category="inline-image-macro-rx" type="image"></block>メニューからメールアドレスを表示できます。</block>
   <block id="5c680c883d2069f8039766ada41f7c1f" category="list-text">ログイン資格情報トークンを更新する必要がある場合は、<block ref="6a3f89871d33c6cbc194f4f6a8275a65" category="inline-image-macro-rx" type="image"></block> メニューに*資格情報の更新*オプションもあります。</block>
+  <block id="07c9285469e0d412a015459c6b074028" category="paragraph">これらの改善はボリュームの作成をサポートします。</block>
+  <block id="db06a32f142ac68946cbfe43e40ea5c6" category="section-title">Flex Unifiedストレージプール上にボリュームを作成する</block>
+  <block id="60bd5f76d18d8f119896e7df8d58aaa0" category="paragraph">Volumes Explorerから、Ready Flex Unified ONTAPストレージプールにボリュームを作成できます。これにより、ONTAP CLIやREST APIを使用せずにストレージを設定できます。</block>
+  <block id="bbed5b5f279448ff3707f24b0ddb68ca" category="paragraph">ファイルアクセスまたはブロックアクセスのいずれかを選択してください。ストレージプールで大容量ボリュームが有効になっている場合、ブロックアクセスは利用できません。</block>
+  <block id="168ef99913caccd5df9ddbfce408f0b5" category="paragraph">ページを離れた後も、ボリュームの作成は継続されます。作成に失敗した場合、その失敗はTrackerに表示されます。</block>
+  <block id="12a1786882105e20526753ae3c176f5b" category="paragraph"><block ref="12a1786882105e20526753ae3c176f5b" category="inline-link-macro-rx"></block></block>
+  <block id="5a3e5e33dfd7dd0d1b9422cc68b3079c" category="summary">NetApp Workload Factory の Google Cloud NetApp Volumes 向け Flex Unified ONTAP モードのストレージプールにボリュームを作成します。</block>
+  <block id="cddc574f4c228c9f6e883c0993999179" category="doc">NetApp Workload FactoryでFlex Unifiedストレージプールにボリュームを作成する</block>
+  <block id="2817b29ef3c538256456000a44c92555" category="paragraph">ONTAP CLIやREST APIを必要としないように、Flex Unified ONTAPモードのストレージプールにボリュームをプロビジョニングします。</block>
+  <block id="ddb0f5a02a0557a5d102c0f1b2426264" category="list-text">ボリュームを作成する前に、適切なストレージプールと正しいロールが用意されていることを確認してください。</block>
+  <block id="593752d2dc163b4cf7c07043b9e1a2d1" category="list-text">準備完了状態にあるFlex Unified ONTAPモードのストレージプールが必要です。</block>
+  <block id="daf22780af1ca3ad1d643f16f87c3871" category="paragraph">設定が必要な項目が決まるため、クライアントやホストがボリュームをどのように使用するかに基づいてアクセスタイプを選択してください。</block>
+  <block id="bcd1f8b130652b38a1309ae621796f41" category="list-text">メニュー <block ref="d0893c56792da060977c8f5dd5abb05a" category="inline-image-macro-rx" type="image"></block> から、*ワークロード* &gt; *ボリュームエクスプローラー* &gt; *Google Cloud NetApp Volumes* を選択します。</block>
+  <block id="0ba43d014b7892f8372d150b5a73c0aa" category="list-text">「ストレージプール」で、プロジェクト、認証情報、リージョンを選択し、次にストレージプールを選択します。Ready Flex Unified ONTAPモードのストレージプールのみが利用可能です。</block>
+  <block id="abfa4db2f074461b40cb5c5e2a861be6" category="list-text">「ボリューム名」にボリューム名を入力してください。ボリュームを作成した後は、名前を変更することはできません。必要に応じて、説明を入力してください。</block>
+  <block id="dc348625ddd1bc74edaf7755a368171c" category="list-text">「ボリュームサイズ」にサイズを入力し、単位を選択します。許容範囲は、ストレージプールで大容量ボリュームが有効になっているかどうかによって異なります。</block>
+  <block id="0ad8b267ef83aa09db936db53e1cadef" category="list-text">*アクセス*で、アクセスタイプを選択します。</block>
+  <block id="ec522b04a60c3002594ac6a68b8bb3ce" category="list-text">*ファイルアクセス*：プロトコルを選択し、1つ以上の共有名を入力してから、ボリュームにアクセスできるクライアントのエクスポート ルールを設定します。</block>
+  <block id="e924f1400b41d426e8fe593ae43fdd84" category="list-text">*ブロックアクセス*：ホストのオペレーティングシステムを選択し、次にホストグループを選択または追加します。Workload FactoryはLUNを自動的に作成します。ストレージプールで大容量ボリュームが有効になっている場合、ブロックアクセスは利用できません。</block>
+  <block id="b19a5b3c12a628f122b97f205012f4a5" category="list-text">オプション：*ラベル*に、キーと値のペアとしてラベルを追加します。</block>
+  <block id="d27b21b8135c8e8c1ad0c61a1654fd6f" category="paragraph">Workload Factoryはボリュームエクスプローラに戻ります。ボリュームのステータスは、処理が完了するまで「作成中」と表示されます。ページを離れても、作成は継続されます。作成に失敗した場合、ボリュームはテーブルから削除され、エラーが<block ref="16f5b5bf9289e709fc587a71b063a7a8" category="inline-link-macro-rx"></block>に表示されます。</block>
+  <block id="c0fdb6f406322afcc6afc64d24f54e27" category="section-title">2026年11月27日</block>
 </blocks>

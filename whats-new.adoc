@@ -15,6 +15,30 @@ summary: ワークロード管理、サービス管理、ストレージ機能�
 
 
 
+[[27-november-2026]]
+== 2026年11月27日
+
+
+
+[[google-cloud-netapp-volumes-enhancements]]
+=== Google Cloud NetApp Volumesの機能強化
+
+これらの改善はボリュームの作成をサポートします。
+
+
+
+==== Flex Unifiedストレージプール上にボリュームを作成する
+
+Volumes Explorerから、Ready Flex Unified ONTAPストレージプールにボリュームを作成できます。これにより、ONTAP CLIやREST APIを使用せずにストレージを設定できます。
+
+ファイルアクセスまたはブロックアクセスのいずれかを選択してください。ストレージプールで大容量ボリュームが有効になっている場合、ブロックアクセスは利用できません。
+
+ページを離れた後も、ボリュームの作成は継続されます。作成に失敗した場合、その失敗はTrackerに表示されます。
+
+link:https://docs.netapp.com/us-en/data-services-workloads/gcnv/create-volume.html["ボリュームの作成方法を確認する"]
+
+
+
 [[26-november-2026]]
 == 2026年11月26日
 

@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: gcnv/create-volume.html 
+keywords: create volume, volume, file access, block access, host group, export rule, Flex Unified, ONTAP-mode 
+summary: NetApp Workload Factory の Google Cloud NetApp Volumes 向け Flex Unified ONTAP モードのストレージプールにボリュームを作成します。 
+---
+= NetApp Workload FactoryでFlex Unifiedストレージプールにボリュームを作成する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP CLIやREST APIを必要としないように、Flex Unified ONTAPモードのストレージプールにボリュームをプロビジョニングします。
+
+
+
+[[before-you-begin]]
+== 開始する前に
+
+* ボリュームを作成する前に、適切なストレージプールと正しいロールが用意されていることを確認してください。
+* 準備完了状態にあるFlex Unified ONTAPモードのストレージプールが必要です。
+* Google Cloud NetApp Volumes管理者ロールが必要です。
+
+
+
+
+[[create-a-volume]]
+== ボリュームの作成
+
+設定が必要な項目が決まるため、クライアントやホストがボリュームをどのように使用するかに基づいてアクセスタイプを選択してください。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *Google Cloud NetApp Volumes* を選択します。
+. 「ボリュームの作成」を選択します。
+. 「ストレージプール」で、プロジェクト、認証情報、リージョンを選択し、次にストレージプールを選択します。Ready Flex Unified ONTAPモードのストレージプールのみが利用可能です。
+. 「ボリューム名」にボリューム名を入力してください。ボリュームを作成した後は、名前を変更することはできません。必要に応じて、説明を入力してください。
+. 「ボリュームサイズ」にサイズを入力し、単位を選択します。許容範囲は、ストレージプールで大容量ボリュームが有効になっているかどうかによって異なります。
+. *アクセス*で、アクセスタイプを選択します。
++
+** *ファイルアクセス*：プロトコルを選択し、1つ以上の共有名を入力してから、ボリュームにアクセスできるクライアントのエクスポート ルールを設定します。
+** *ブロックアクセス*：ホストのオペレーティングシステムを選択し、次にホストグループを選択または追加します。Workload FactoryはLUNを自動的に作成します。ストレージプールで大容量ボリュームが有効になっている場合、ブロックアクセスは利用できません。
+
+
+. オプション：*ラベル*に、キーと値のペアとしてラベルを追加します。
+. 「作成」を選択します。
+
+
+.結果
+Workload Factoryはボリュームエクスプローラに戻ります。ボリュームのステータスは、処理が完了するまで「作成中」と表示されます。ページを離れても、作成は継続されます。作成に失敗した場合、ボリュームはテーブルから削除され、エラーがlink:../admin/monitor-operations.html["トラッカー"]に表示されます。
