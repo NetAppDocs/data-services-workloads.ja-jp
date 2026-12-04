@@ -1,0 +1,46 @@
+---
+sidebar: sidebar 
+permalink: oci/split-cloned-volume.html 
+keywords: split clone volume, split cloned volume, flexclone, flexvol volume, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: クローンされたOCI NetApp Storage ServiceのFlexVol volumeをNetApp Workload Factoryで親ボリュームから分割し、クローンを通常の読み取り / 書き込みFlexVol volumeにします。 
+---
+= クローンされたOCI NetApp ストレージサービスボリュームをNetApp Workload Factoryで分割する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+クローンされた Oracle Cloud Infrastructure NetApp Storage Service （OCI NSS） FlexVol volume を親ボリュームからスプリットして、NetApp Workload Factory でクローンを通常の読み取り / 書き込み FlexVol volume にします。
+
+スプリット中は、クローンと親の両方でデータにアクセスできます。スプリット処理ではメタデータのみが更新され、必要なI/Oは最小限です。データブロックはコピーされません。
+
+.タスク概要
+これらの条件は、クローン スプリット処理に適用されます：
+
+* スプリット処理中は、FlexCloneボリュームの新しいスナップショットを作成できません。
+* FlexCloneボリュームがデータ保護関係に属している場合、FlexCloneボリュームを親ボリュームから分割することはできません。
+* 分割中にFlexCloneボリュームをオフラインにすると、分割処理は中断されます。FlexCloneボリュームをオンラインに戻すと、分割処理が再開されます。
+* スプリットの実行後は、親のFlexVolボリュームとクローンの両方で、それぞれのボリューム ギャランティに基づいたスペースの完全な割り当てが必要です。
+* FlexCloneボリュームを親ボリュームから分割したあとは、再結合できません。
+
+
+.開始する前に
+クローンボリュームを分割する前に、以下の要件を満たしてください：
+
+* Workload Factoryでlink:add-credentials-oci.html["_operations and remediation_権限ポリシーで資格情報を付与する"^]する必要があります。
+* クローンされたボリュームをスプリットするには、リンクを関連付ける必要があります。link:create-link.html["既存のリンクを関連付ける方法、または新しいリンクを作成して関連付ける方法を学びます"^]。リンクを関連付けたら、このタスクに戻ってください。
+* FlexCloneボリュームは、スプリット処理の開始時にオンラインになっている必要があります。
+* スプリットを正常に実行するには、親ボリュームがオンラインになっている必要があります。
+
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *OCI NetApp ストレージサービス* を選択します。
+. スプリットするクローンボリュームのアクションメニューを選択します。
+. *データ保護アクション*を選択し、次に*クローンボリュームの分割*を選択します。
+. ボリューム分割ダイアログで、分割を確定します。
+
+
+.結果
+クローンされたボリュームは親ボリュームから分離され、Volumesエクスプローラに通常のFlexVol volumeとして表示されます。

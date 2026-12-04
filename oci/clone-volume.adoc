@@ -1,0 +1,38 @@
+---
+sidebar: sidebar 
+permalink: oci/clone-volume.html 
+keywords: clone volume, clone, clone data, flexclone, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: OCI NetApp Storage ServiceボリュームをNetApp Workload Factoryでクローンして、テスト用に元のボリュームの読み取り / 書き込みコピーを作成します。 
+---
+= OCI NetApp Storage ServiceボリュームをNetApp Workload Factoryでクローンする
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+テスト用に元のボリュームの読み取り / 書き込み可能なコピーを作成するには、Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ボリュームのクローンをNetApp Workload Factoryで作成します。
+
+クローンは、データの現在のポイントインタイムの状態を反映します。クローンを使用すれば、本番データへのアクセス権を与えずに、追加ユーザーにデータへのアクセス権を与えることもできます。
+
+.タスク概要
+ボリュームクローニングは、FlexCloneテクノロジーを使用します。
+
+ボリュームをクローンすると、親ボリュームのスナップショットへの参照を持つ書き込み可能なボリュームが作成されます。クローン作成は数秒で完了します。クローンされたデータはボリュームクローン上には存在せず、親ボリューム上に存在します。クローン作成後にボリュームに書き込まれた新しいデータはすべてクローン上に保存されます。
+
+クローンボリュームに親ボリュームのすべてのデータと、作成後にクローンに追加された新しいデータが含まれるようにするには、親ボリュームからlink:split-cloned-volume.html["クローンを分割する"]する必要があります。さらに、クローンが存在する親ボリュームは削除できません。親ボリュームを削除する前に、クローンを分割してください。
+
+.開始する前に
+Workload Factoryでlink:add-credentials-oci.html["_作成および削除_のアクセス許可ポリシーで認証情報を付与する"^]する必要があります。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *OCI NetApp ストレージサービス* を選択します。
+. クローンするボリュームのアクションメニューを選択します。
+. *データ保護アクション*を選択し、次に*ボリュームのクローン*を選択します。
+. 「ボリュームのクローン」ダイアログで、ボリュームクローンの名前を入力します。
+. *Clone*を選択します。
+
+
+.結果
+ボリュームのクローンはボリュームエクスプローラーに表示されます。

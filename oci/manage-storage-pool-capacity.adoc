@@ -1,0 +1,79 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-storage-pool-capacity.html 
+keywords: adjust capacity, adjust ssd capacity, increase storage pool capacity, decrease storage pool capacity, automatic capacity management, inodes, automatic inode management, oci nss, oracle cloud infrastructure 
+summary: Oracle Cloud Infrastructure NetApp Storage ServiceストレージプールのSSDストレージ容量を調整し、NetApp Workload Factoryで自動inode管理を有効にします。 
+---
+= NetApp Workload FactoryでOCI NSSストレージプールの容量とinodeを管理する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+アクティブなワーキングセットが変化するワークロードのニーズに合わせて、NetApp Workload FactoryのOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプールのソリッドステートドライブ（SSD）ストレージ容量を調整します。使用量がしきい値を超えた場合は容量を増やし、ワーキングセットが必要ない場合は容量を減らしてコストを削減します。また、自動inode管理を有効にして、ボリュームあたりのinode数を許容上限まで増やすこともできます。
+
+
+
+[[adjust-storage-pool-capacity-manually]]
+== ストレージプールの容量を手動で調整する
+
+弾力的なストレージプール容量を使用すると、ワークロードのニーズに合わせてストレージプールの容量を動的に調整できます。
+
+.開始する前に
+* このタスクを完了するには、Workload Factory でlink:add-credentials-oci.html["_operations and remediation_権限ポリシーで資格情報を付与する"^]する必要があります。
+
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"]、*ワークロード* > *ストレージ* > *OCI NetApp ストレージサービス* を選択します。
+. 容量を調整するストレージプールのアクションメニューを選択し、次に*管理*を選択します。
+. 情報と構成の下で、*容量配分*の行にカーソルを合わせ、鉛筆アイコンを選択します。
+. *SSD容量の調整*ダイアログで、*プロビジョニング済み容量*に数値を入力します。
+. 割り当てられた容量の単位を選択してください。
+. 「適用」を選択します。
+
+
+.結果
+ストレージプールのSSD容量が新しい値に調整されます。
+
+
+
+[[enable-inode-management]]
+== inode管理を有効にする
+
+自動 inode 管理を有効にして、ボリュームあたりの inode（ファイル）の数を許容制限まで増やします。
+
+これらの機能を管理できるアカウントは1つだけです。
+
+.タスク概要
+Workload Factoryは、OCI NSSストレージプールを30分ごとにスキャンし、利用可能なボリュームinodeを確認し、増分inodeを追加する必要があるかどうかをチェックします。カウントは、自動inode管理のしきい値に基づいて増加します。
+
+.開始する前に
+始める前に、以下の点を考慮してください：
+
+* このタスクを完了するには、Workload Factory でlink:add-credentials-oci.html["_operations and remediation_権限ポリシーで資格情報を付与する"^]する必要があります。
+* ボリュームinodeを自動的に管理するには、リンクを関連付ける必要があります。link:create-link.html["既存のリンクを関連付ける方法、または新しいリンクを作成して関連付ける方法を学びます"^]。リンクを関連付けたら、このタスクに戻ってください。
+
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"]、*ワークロード* > *ストレージ* > *OCI NetApp ストレージサービス* を選択します。
+. 自動inode管理を有効にするストレージプールのアクションメニューを選択し、次に*管理*を選択します。
+. 「情報と構成」の下にある「自動inode管理」の行にカーソルを合わせ、鉛筆アイコンを選択します。
+. *自動inode管理*ダイアログで、以下の情報を入力してください：
++
+.. *しきい値の増加*：ボリュームあたりのinode（ファイル）数の最大増加率を入力してください。
+.. *段階的増加*：iノード（ファイル）の数を段階的に増加させる割合を入力してください。
+
+
+. 「適用」を選択します。
+
+
+.結果
+ストレージプールでは、自動inode管理が有効になっています。
+
+.関連情報
+* link:add-credentials-oci.html["OCI認証情報を追加する"]
+* link:create-link.html["リンクを使用してOCI NSSシステムに接続する"]
+

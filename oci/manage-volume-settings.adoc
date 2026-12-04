@@ -1,0 +1,64 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-volume-settings.html 
+keywords: volume tags, edit volume tags, storage efficiency, set storage efficiency, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: OCI NetAppストレージサービスボリュームを対象に、NetApp Workload Factoryでボリュームタグを編集してストレージ効率を設定します。 
+---
+= NetApp Workload Factory での OCI NetApp ストレージサービスのボリューム設定の管理
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）のボリューム設定を、組織のニーズに合わせてNetApp Workload Factoryでカスタマイズします。ボリュームタグを編集してリソースを分類したり、ストレージ効率を設定してスペースとコストの節約を最適化したりできます。
+
+これらのタスクを完了するには、Workload Factoryでlink:add-credentials-oci.html["_operations and remediation_権限ポリシーで資格情報を付与する"^]する必要があります。
+
+
+
+[[manage-volume-tags]]
+== ボリュームタグを管理する
+
+タグは、リソースを分類するのに役立ちます。NetApp Workload FactoryのOCI NSSボリュームのボリュームタグは、いつでも追加、編集、削除できます。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *OCI NetApp ストレージサービス* を選択します。
+. タグを変更したいボリュームのアクションメニューを選択してください。
+. *基本操作*を選択し、*ボリュームタグの管理*を選択します。
+. ボリュームタグの管理ページで、タグの追加、編集、または削除を行います。
+. 「適用」を選択します。
+
+
+
+
+[[set-volume-storage-efficiency]]
+== ボリュームストレージ効率を設定
+
+ボリューム作成後に、ストレージ効率を有効または無効にすることができます。
+
+ストレージ効率化機能には、重複排除、データ圧縮、データコンパクションが含まれており、FlexVol volumeで最適なスペース削減を実現します。重複排除は、重複するデータブロックを削除します。データ圧縮は、データブロックを圧縮して、必要な物理ストレージ容量を削減します。データコンパクションは、より少ないスペースにより多くのデータを格納して、ストレージ効率を向上させます。
+
+ボリューム作成時にストレージ効率化を有効にしなかった場合でも、いつでもこの設定を有効にすることで、容量とコストの節約につながる可能性があります。
+
+ストレージ効率を有効または無効にするかどうかにかかわらず、ボリュームはシンプロビジョニングを使用します。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *OCI NetApp ストレージサービス* を選択します。
+. ストレージ効率設定を更新したいボリュームのアクションメニューを選択してください。
+. *詳細操作*を選択し、*ストレージ効率の設定*を選択します。
+. ボリュームストレージの効率化を有効または無効にするかを選択します。
+. 変更を保存するには、*適用*を選択してください。
+
+
+
+
+[[related-information]]
+== 関連情報
+
+* link:create-volume.html["OCI NSSボリュームを作成する"]
+* link:manage-volume-capacity.html["OCI NSSボリューム容量の管理"]
+* link:change-tiering-policy.html["OCI NSSボリュームの階層化ポリシーを変更する"]
+

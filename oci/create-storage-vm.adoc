@@ -1,0 +1,50 @@
+---
+sidebar: sidebar 
+permalink: oci/create-storage-vm.html 
+keywords: create storage VM, create svm, storage vm, svm, oci nss, oracle cloud infrastructure, storage pool 
+summary: Oracle Cloud Infrastructure NetApp Storage Serviceのストレージプール用のストレージVM（SVM）を作成して、NetApp Workload Factoryのワークロードにストレージとデータサービスを提供します。 
+---
+= OCI NetApp Storage Serviceストレージプール用のストレージVMを作成する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプール用のストレージVM（SVM）を作成し、NetApp Workload Factoryのストレージおよびデータサービスへの仮想アクセスをワークロードに提供します。
+
+.タスク概要
+ストレージVMは、Workload Factory Storage内の各ワークロードのデータにアクセスするために使用できる、分離されたファイルサーバーです。各ストレージVMには、データの管理とアクセスを行うための独自の管理者認証情報とエンドポイントがあります。
+
+クライアントおよびワークステーションは、ストレージVMのエンドポイント（IPアドレス）を介して、ストレージVMがホストするボリューム、CIFS/SMB共有、またはiSCSI LUNをマウントすることにより、OCI NSS内のデータにアクセスします。
+
+.開始する前に
+* このタスクを完了するには、Workload Factory でlink:add-credentials-oci.html["_作成および削除_のアクセス許可ポリシーで認証情報を付与する"^]する必要があります。
+
+
+
+
+[[create-a-storage-vm]]
+== ストレージVMを作成する
+
+Workload FactoryコンソールからストレージVMを作成できます。Codeboxで利用可能なREST APIを使用して、ストレージVMの作成を自動化することもできます。link:../admin/use-codebox.html#how-to-use-codebox["Codeboxを使用した自動化の方法について学習します"^]。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"]、*ワークロード* > *ストレージ* > *OCI NetApp ストレージサービス* を選択します。
+. ストレージVMを作成するストレージプールのアクションメニューを選択し、次に *管理* を選択します。
+. 「ストレージVM」で、「ストレージVMの作成」を選択します。
+. 「ストレージVMの作成」ページで、「ストレージVMの構成」の下に、以下の情報を入力します：
++
+.. *名前*：ストレージVMの名前を入力してください。
+.. *コンパートメント*：ストレージVMを作成するコンパートメントIDを選択します。
+.. *タグ*：オプションで、ストレージVMに最大10個のタグを追加できます。
+
+
+. 「作成」を選択します。
+
+
+.関連情報
+* link:manage-system-settings.html["OCI NetApp ストレージサービス システム設定の管理"]
+* link:permissions-oci.html["OCI NetApp ストレージサービスの権限リファレンス"]
+

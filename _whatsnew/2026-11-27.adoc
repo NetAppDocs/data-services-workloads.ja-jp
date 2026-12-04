@@ -27,7 +27,7 @@ Workload Factory は、FSx for ONTAP ファイルシステムの Well-Architecte
 * *ボリュームスタイル*：SAP HANAのデータ、ログ、および共有ボリュームには、FlexVolボリュームを推奨します。
 * *NFS TCP 最大転送サイズ*：SAP HANA を提供するストレージ VM では、NFS TCP 最大転送サイズを 262144 に設定することをお勧めします。
 * *サブネットの配置*：SAP HANA を実行する EC2 インスタンスは、SAP HANA ボリュームを保持するファイルシステムと同じサブネットにデプロイすることをお勧めします。
-* *アプリケーション整合性スナップショット*：SAP HANAデータボリュームを、SAP HANA用SnapCenterプラグインまたはSAP HANAデータスナップショットで保護することを推奨します。
+* *アプリケーション整合性スナップショット*：SAP HANAデータボリュームを、SAP HANA用SnapCenterプラグインまたはSAP HANAデータスナップショットを使用して保護することを推奨します。
 * *コールドデータ階層化*：アクティブなデータベースデータがハイパフォーマンスストレージに保持されるように、SAP HANAのデータ、ログ、および共有ボリュームには「なし」の階層化ポリシーを推奨します。
 
 
@@ -45,7 +45,7 @@ Workload Factoryは、FSx for ONTAPファイルシステムの適切なアーキ
 * *ボリューム容量のヘッドルーム*：Kubernetes永続ボリュームのバックエンドとなるボリュームについては、ボリュームのサイズを変更するのではなく、永続ボリューム要求を拡張するか、Tridentの_Autogrow Policy_を使用することを推奨します。80%のしきい値は変更されていません。
 
 
-link:https://docs.netapp.com/us-en/data-services-workloads/fsx-storage/configuration-analysis.html["FSx for ONTAP ファイルシステムのベストプラクティス推奨事項の詳細をご確認ください。"]=== Google Cloud NetApp Volumesの機能強化
+link:https://docs.netapp.com/us-en/data-services-workloads/fsx-storage/configuration-analysis.html["FSx for ONTAP ファイルシステムのベストプラクティス推奨事項の詳細をご確認ください。"]
 
 
 
@@ -58,10 +58,93 @@ link:https://docs.netapp.com/us-en/data-services-workloads/fsx-storage/configura
 
 ==== Flex Unifiedストレージプール上にボリュームを作成する
 
-Volumes Explorerから、Ready Flex Unified ONTAPストレージプールにボリュームを作成できます。これにより、ONTAP CLIやREST APIを使用せずにストレージを設定できます。
+Volumes ExplorerからReady Flex Unified ONTAPストレージプールにボリュームを作成することで、ONTAP CLIやREST APIを使用せずにストレージをセットアップできます。
 
 ファイルアクセスまたはブロックアクセスのいずれかを選択してください。ストレージプールで大容量ボリュームが有効になっている場合、ブロックアクセスは利用できません。
 
 ページを離れた後も、ボリュームの作成は継続されます。作成に失敗した場合、その失敗はTrackerに表示されます。
 
 link:https://docs.netapp.com/us-en/data-services-workloads/gcnv/create-volume.html["ボリュームの作成方法を確認する"]
+
+
+
+[[oci-netapp-storage-service-enhancements]]
+=== OCI NetApp ストレージサービスの強化
+
+OCI NetAppストレージサービスでは、以下の機能強化が利用可能です。
+
+
+
+==== OCI NSSストレージプール用のストレージVMを作成する
+
+Workload Factoryのリソースページから、OCI NSSストレージプール用のストレージVMを作成できるようになりました。名前、 `vsadmin`ユーザーのパスワード、ルートボリュームのセキュリティスタイルを入力し、必要に応じてタグを追加します。Workload Factoryがストレージプール用の読み取り専用ONTAPユーザーを作成した場合、新しいストレージVM用の読み取り専用ユーザーも作成します。このタスクには、_Creation and deletion_権限ポリシーを持つ認証情報が必要です。
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/create-storage-vm.html["ストレージVMの作成方法"]
+
+
+
+==== OCI NSSストレージプールタグの管理
+
+OCI NSSストレージプールのタグをインベントリから追加、編集、削除できるようになり、リソースの分類に役立てることができます。このタスクを実行するには、「操作と修復」権限ポリシーを持つ認証情報が必要です。
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-system-settings.html["ストレージプールタグの管理方法を確認する"]
+
+
+
+==== OCI NSSストレージプールのSSD容量を調整する
+
+使用量がしきい値を超えた場合にOCI NSSストレージプールのSSDストレージ容量を手動で増やすことや、容量が不要になった場合に減らしてコストを削減できるようになりました。このタスクには、_Operations and remediation_権限ポリシーを持つ認証情報が必要です。
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-storage-pool-capacity.html["ストレージプールの容量を調整する方法を確認します"]
+
+
+
+==== OCI NSSストレージプールの自動inode管理
+
+Workload Factoryがボリュームのinodeを自動的に管理できるようになったため、手動で監視する必要がなくなりました。Workload Factoryは30分ごとにストレージプールをスキャンします。自動inode管理は、設定した警告しきい値、しきい値の増加、および増分増加に基づいて、ボリュームあたりのinode（ファイル）数を許容限度まで増加させます。
+
+この機能には、_操作と修復_権限ポリシーを持つリンクと認証情報が必要です。
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-storage-pool-capacity.html["自動inode管理を有効にする方法を確認する"]
+
+
+
+==== OCI NSSボリュームの作成、表示、および削除
+
+Workload Factory のボリュームエクスプローラーから、OCI NSS ボリュームの作成、表示、削除ができるようになりました。ボリュームを作成する際には、ストレージVM、ボリュームスタイル、サイズ、ファイルアクセス（NFS、SMB/CIFS、またはその両方）またはブロックアクセス（iSCSI）を選択し、ストレージ効率、Snapshotポリシー、および階層化ポリシーを設定します。ボリュームを開いて詳細を表示したり、マウントコマンドをコピーしてNFSクライアントにボリュームをマウントしたり、SMB/CIFS共有としてマウントしたりできます。ボリュームの作成と削除には、_作成と削除_権限ポリシーを持つ認証情報が必要です。
+
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/create-volume.html["ボリュームの作成方法を確認する"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/view-volume-details.html["ボリュームの詳細を表示する方法を確認します"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/access-data.html["mountコマンドを表示する方法"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/delete-volume.html["ボリュームを削除する方法について説明します"]
+
+
+
+
+==== OCI NSSボリュームの設定と容量を管理する
+
+ボリュームエクスプローラーから、OCI NSSボリュームの以下の設定を管理できるようになりました。これらのタスクには、_Operations and remediation_権限ポリシーを持つ認証情報が必要です。
+
+* *ボリューム設定*：ワークロードの変更、マウントポイント（ジャンクションパス）の管理、ボリュームタグの編集、ストレージ効率のオン/オフ切り替えを行います。
+* *ボリューム容量*：ボリュームのプロビジョニングされたサイズを増減するか、ボリュームの自動拡張をオンにして、ボリュームを最大サイズまで自動的に拡張します。
+* *Snapshotポリシー*：Snapshotポリシーをボリュームに割り当てるか、削除します。
+* *階層化ポリシー*：SSDストレージ階層と容量プールストレージ階層間でデータを移動する階層化ポリシーを変更します。
+* *NFSエクスポートポリシー*：どのNFSクライアントがボリュームにアクセスできるか、また、どのようなアクセス権を持つかを制御します。
+* *SMB/CIFS共有*：SMB/CIFS共有の作成、変更、削除、およびそれらにアクセスできるユーザーとグループの制御を行います。
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-volume-settings.html["ボリューム設定の管理方法について"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-volume-capacity.html["ボリューム容量の管理方法を確認する"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-snapshot-policy.html["Snapshotポリシーの割り当て方法"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/change-tiering-policy.html["階層化ポリシーを変更する方法を確認する"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-nfs-export-policy.html["NFSエクスポートポリシーの管理方法を確認する"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-cifs-share.html["SMB/CIFS共有の管理方法"]
+
+
+
+
+==== OCI NSSボリュームをクローンし、クローンを分割する
+
+OCI NSS ボリュームをクローンして、ユーザーに本番データへのアクセス権を与えずに、テスト用の読み取り / 書き込み可能なコピーを作成できるようになりました。クローンを独立したボリュームにしたい場合は、親ボリュームから分離してください。クローン作成には、「作成および削除」の権限ポリシーを持つ認証情報が必要です。
+
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/clone-volume.html["ボリュームをクローンする方法"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/split-cloned-volume.html["クローンボリュームを分割する方法を確認します"]
+

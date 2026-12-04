@@ -1,0 +1,40 @@
+---
+sidebar: sidebar 
+permalink: oci/view-volume-details.html 
+keywords: view volumes, volume details, volumes explorer, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: OCI NetApp Storage Serviceのストレージプール内のボリュームとその詳細を、NetApp Workload FactoryのVolumesエクスプローラで表示します。 
+---
+= OCI NetAppストレージサービスのボリュームの詳細をNetApp Workload Factoryで表示する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+各ボリュームがどのように構成されているかを確認できるように、NetApp Workload FactoryでOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプール内のボリュームとその詳細を表示します。
+
+.開始する前に
+Workload Factoryでlink:add-credentials-oci.html["_表示、計画、分析_権限ポリシーで資格情報を付与する"^]する必要があります。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* を選択します。
+. ボリューム名、ストレージプール、ストレージVM、プロトコル、容量などの詳細を示すボリュームテーブルを確認してください。
+. ボリュームのアクションメニューを選択し、次に*基本アクション*を選択し、最後に*ボリュームの詳細を表示*を選択します。
++
+ボリュームの詳細には、以下のセクションが含まれます：
+
++
+** 一般情報
+** Distribution
+** 消費
+** アクセス
+** 保護
+
+
+
+
+.関連情報
+* link:manage-volume-capacity.html["ボリューム容量の管理"]
+* link:manage-volume-settings.html["OCI NSSボリューム設定の管理"]
+

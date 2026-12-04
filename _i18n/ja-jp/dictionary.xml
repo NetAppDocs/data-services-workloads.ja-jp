@@ -5797,15 +5797,6 @@
   <block id="b0a258495ff7914159ee31c5bc308ce5" category="summary">Oracle Cloud Infrastructure（OCI）の認証情報を追加して、Workload Factory が OCI アカウント内のクラウド リソースをデプロイおよび管理するために必要な権限を付与します。</block>
   <block id="31a458e3ebcad8e83df396cb94b7e137" category="doc">NetApp Workload FactoryにOracle Cloud Infrastructureの認証情報を追加する</block>
   <block id="e7b94797ac71ef44aef1582145e285b0" category="inline-link-macro">OCI NetApp ストレージサービスの権限</block>
-  <block id="2ac5e27aa659e4bf9a1caa592caf72df" category="paragraph"><block ref="2ac5e27aa659e4bf9a1caa592caf72df" category="inline-link-macro-rx"></block></block>
-  <block id="fb482696563c35334245d920f1b1c76b" category="paragraph">既存のWorkload Factoryアカウントに認証情報を追加するには、「認証情報」ページを使用します。これにより、Workload Factoryは、お客様のクラウド環境内のリソースとプロセスを管理するために必要な権限を取得します。</block>
-  <block id="9dc13218df3cac1aff8552e9b4c051ed" category="paragraph">Oracle Cloud Infrastructureアカウントにログインするには、認証情報が必要です。</block>
-  <block id="9d9d9dc7d502134500ba6efdf77757ab" category="list-text">Oracle Cloud Infrastructure NetApp Storage Serviceの認証情報の追加ページで、次の手順を実行します：</block>
-  <block id="154220d11fd66b2592d7fb4c49df9839" category="list-text">「権限構成」で、Oracle Cloud Infrastructure NetApp Storage Serviceの認証情報に適切な権限を選択します。*View, plan, and analyze*の権限がデフォルトです。この権限ポリシーにより、OCI NSSストレージプールを表示したり、システムの状態を把握したり、システムの適切なアーキテクチャ分析を取得したり、コスト削減の可能性を探ったりすることができます。</block>
-  <block id="2ec7c2575beed1a67cf642a7c24870cf" category="list-text">Oracle Cloud Consoleで提供される手動の手順に従って、OCI NSS認証情報の権限構成を完了してください。</block>
-  <block id="0a6de9bf31358fdbcf705a45e96ae224" category="list-text">「認証情報名」に、これらの認証情報に使用する名前を入力し、テナントOCIDを入力します。</block>
-  <block id="972a4029114d68490913b274f8c460d5" category="inline-link-macro">Oracle Cloud Infrastructure NetApp ストレージサービスのクイックスタート（NetApp Workload Factory 環境）。</block>
-  <block id="ed071a2a6bb30f3fd333150f6dbfd208" category="paragraph"><block ref="ed071a2a6bb30f3fd333150f6dbfd208" category="inline-link-macro-rx"></block></block>
   <block id="7bbace75db44b717b0ce9f5f916ea177" category="doc">NetApp Console で Oracle Cloud Infrastructure NetApp Storage Service システムを作成または検出する</block>
   <block id="8080238bef7e394ebde429d0b0350f39" category="paragraph">Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）システムを検出し、NetApp Consoleからボリュームと追加のデータサービスを管理します。</block>
   <block id="426e924adb2bfc6580aff49868fd2947" category="paragraph">Workload Factoryで、OCI NSS環境の認証情報を入力してください。</block>
@@ -5910,36 +5901,25 @@
   <block id="060a6c935387a5244206b2aca9540019" category="inline-link-macro">OCI NSS for Workload Factory に関するヘルプを入手する</block>
   <block id="c77109f36057da14691d73bb00700a9f" category="paragraph">Workload Factory または Workload Factory アプリケーションとサービスに関する一般的な質問については、<block ref="982c40246f3e2a64d985c0989e01ce4c" category="inline-link-macro-rx"></block> を参照してください。</block>
   <block id="00a742d7710bd99f985ff51bd5422d29" category="doc">OCI NetApp ストレージサービスの権限（NetApp Workload Factory用）</block>
-  <block id="ab89fa5d95ec9e98e1b3ddd7508350bb" category="paragraph">Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）リソースをNetApp Workload Factoryで管理するために必要な権限を確認します。</block>
   <block id="f131485bbd792d42b78dbe86e4dcb3b9" category="section-title">Workload FactoryがOCI NetApp ストレージサービスの権限をどのように使用するか</block>
-  <block id="52faafb6f135df7f5949c2310a2248a4" category="paragraph">Workload Factory IDをテナントに受け入れるクロステナントポリシーを作成すると、Workload FactoryはそのNetApp IDとしてOCI APIを呼び出し、OCIはお客様が付与した権限と各リクエストを照合します。</block>
   <block id="2c69f5ac12d6b3540f4b24adcb2d9f64" category="paragraph">ユーザーのパスワードやAPIキーを共有することはありません。アクセスは、お客様のポリシーが有効である期間のみ可能です。</block>
   <block id="c149d01ce32f7700a9007390460f7136" category="section-title">クロステナント信頼</block>
-  <block id="9e4c70f5ee944fa757cdabd88ee54368" category="paragraph">NetAppは、NetAppが所有するOCIテナンシで<block ref="f63a6c03aa486b2bcf7020e121191309" prefix=" " category="inline-code"></block>グループを運用します。お客様は、テナンシのルートコンパートメントで、このグループに対してお客様のテナンシ内で限定的かつ明示的な権限セットを付与するクロステナンシポリシーを設定します。すべてのOCI API呼び出しは、リクエストごとにこの契約に基づいて評価されます。この契約はいつでも監査および取り消しが可能です。</block>
   <block id="9f1bb665162d1ac47439a073242e87ca" category="section-title">OCI NetApp ストレージサービステナンシ</block>
   <block id="b7c8db3c1f60fd0774858394d52c037b" category="paragraph">OCI NSS のデフォルトのテナントは、OCI テナントのテナント ルート コンパートメントです。</block>
-  <block id="01178c486e98991e9df217b213ed7721" category="paragraph">オプションとして、最小限の権限が必要な場合は、各行の in tenancy を in compartment &lt;name&gt; に置き換えることができます。</block>
   <block id="61e42791721725c6e13fd64dedf2ad87" category="section-title">OCI NSS の IAM ポリシー</block>
   <block id="213eaa02929f208b73900695b654219e" category="paragraph">Workload Factoryは、Workload Factoryサービスを許可するクロステナンシーポリシーを追加した後にのみ、Oracle Cloud Infrastructure（OCI）テナンシーにアクセスします。</block>
-  <block id="ece4fafc75ea75910b5407986e50c348" category="paragraph">そのポリシーは、テナントのルートコンパートメントに作成してください。このポリシーには、Workload Factoryが使用できる正確な権限が記載されています。各APIリクエストは、それに基づいてチェックされます。OCIコンソールでポリシーを確認し、いつでもポリシーを取り消してアクセスを停止できます。</block>
-  <block id="64f17942cb23b1510ac99c4142cc9fae" category="paragraph">以下のアクセス許可ポリシーが利用可能です。</block>
   <block id="489ede7575f6c80f3e425ffe64965d18" category="list-text">*表示、計画、分析*：OCI NetApp ストレージサービスのリソースを表示し、システムの健全性を把握し、システムの適切なアーキテクチャ分析を取得し、コスト削減の可能性を探ります。</block>
   <block id="30e6fb36b1d97dc198b1ca8cb6e1cbab" category="paragraph">必要なポリシーを確認してください：</block>
   <block id="c982909176b868920ed1a1175d54dd9d" category="example-title">OCI NetAppストレージサービスのアクセス許可ポリシー</block>
   <block id="56131bea98479c82718c6993319a2a3c" category="open-title">閲覧、計画、分析</block>
-  <block id="725c8e070733286a961496456a1e7e7a" category="summary">Oracle Cloud Infrastructure NetApp ストレージサービスの利用を、NetApp Workload Factory にてわずか数ステップで開始できます。</block>
-  <block id="e7eedef49aec1304d7b6e635357cf103" category="doc">NetApp Workload FactoryでのOracle Cloud Infrastructure NetApp ストレージサービスのクイックスタート</block>
-  <block id="4921b955e2ee790fb36dea7d888abc3d" category="paragraph">Oracle Cloud Infrastructure NetApp ストレージサービス（OCI NSS）の利用を開始するには、資格情報と権限を追加し、必要に応じてリンクを作成し、ストレージシステムを作成または検出します。</block>
   <block id="51e2ade1c8d95d7f0f67d863179b93df" category="inline-link-macro">アカウントに認証情報を追加する</block>
   <block id="290a812b6a2763487fb9805ae3edcc9f" category="inline-link-macro">ビュー、計画、分析</block>
   <block id="728a221143ba043fd0f57efb7223a156" category="paragraph">デフォルトの<block ref="5ac42561767f3951cc6f464c1ccfc0f3" category="inline-link-macro-rx"></block>許可ポリシーを選択します。</block>
   <block id="34fa64212b217b9064088a993c30cfe4" category="paragraph-title"><block ref="54f425ce8d89f4ed6b8a546561af5d60" category="inline-image-macro-rx" type="image"></block>リンクを作成する</block>
-  <block id="d84904d78ae424f99e87f871ad0cd2e5" category="paragraph">この手順は任意です。NetApp Consoleから一部の管理タスクを実行するには、NetApp Workload Factoryリンクが必要です。_link_は、OCI Functionsを利用して、OCI NSSシステムとの信頼関係と接続を確立します。</block>
   <block id="9c9615ca6e0af9502cc98059b81bef58" category="inline-link-macro">OCI NSS管理にコンソールエージェントまたはリンクが必要になる場合について</block>
   <block id="dd8cbb1778b58968648f91f77dd40363" category="list-text"><block ref="dd8cbb1778b58968648f91f77dd40363" category="inline-link-macro-rx"></block></block>
   <block id="3e4d9afeda63d9c23b77fdd72a5bbbc8" category="paragraph-title"><block ref="05b2444faffd66d76e88602ea7dd353f" category="inline-image-macro-rx" type="image"></block> OCI NetApp ストレージサービスシステムを検出または追加する</block>
   <block id="004e66ed3b49ff2f32e5be45bdea53ba" category="inline-link-macro">OCI NSSストレージシステムを検出する方法について説明します</block>
-  <block id="0803d39cc5426db4ef3948a0fa42d6a0" category="paragraph">Workload FactoryでOCI NSSリソースの管理を開始するために、ストレージプールを検出します。<block ref="7532dfde8c533672ea63a5b546224a97" category="inline-link-macro-rx"></block>で、*ストレージ*、*管理*、*Discoverable systems*の順に選択します。<block ref="24fb3b7844124445ee94aa052cbcde31" category="inline-link-macro-rx"></block>。</block>
   <block id="f1c17e494ae8da9060768e6d7c375371" category="paragraph">ストレージインベントリにストレージプールがあれば、OCI NSSリソースの管理を開始できます。</block>
   <block id="df3d826b639dd614f0fae940d9ebee78" category="summary">NetApp テクニカルサポートでサポートケースを開く前に、NetApp Support Site アカウントを NetApp Console に追加し、サポートに登録する必要があります。</block>
   <block id="277894237bef57e14299dc8b3b8b5f13" category="doc">NetApp Console でサポートに登録する</block>
@@ -6239,8 +6219,6 @@
   <block id="ba1aed8913644f1ebd2b60ecd5599879" category="sidebar">ストレージプール構成を改善する</block>
   <block id="4303f753570e8fba32aea57b86a4b9f9" category="sidebar">OCI NetAppストレージサービスについて</block>
   <block id="bb370c709a02cc6f44a0d37080532202" category="sidebar">OCI認証情報を追加する</block>
-  <block id="ccdeac304ef31fcb495610251fd74313" category="sidebar">OCIストレージシステムの検出</block>
-  <block id="46ecf5db136059b8b4861ab4f9d3fa2c" category="sidebar">OCIストレージシステムに接続する</block>
   <block id="86068ac7e84ebb6bfbc5a670487b48ed" category="sidebar">OCI NetApp ストレージサービスの権限リファレンス</block>
   <block id="32b4eab38fa52d3797017237d916e169" category="sidebar">適切に設計されたワークロードを構築および運用する</block>
   <block id="2e0c4c64c2671f5575eb184e577dcdae" category="sidebar">Trackerを使用して運用状況を監視する</block>
@@ -6255,7 +6233,6 @@
   <block id="733ae60890dc5503303e1f5780ac5c9b" category="sidebar">Codeboxを使用してコードを生成する</block>
   <block id="4ab00ae468588a563b956d814954695d" category="sidebar">CloudShellを使用する</block>
   <block id="25f033e226552b2f5ae002edb8e5fd2f" category="sidebar">クレデンシャルを削除</block>
-  <block id="24974380365a2e3e3af1d901b4f56526" category="paragraph"><block ref="8e78b98d3ec3e8310cb1961b36d417e0" category="inline-link-macro-rx"></block>。これには、ワークロード機能の選択と、必要な権限に対するIAMポリシーの作成が含まれます。</block>
   <block id="309e95695e9929bae28088a2259c1445" category="paragraph">Workload Factoryの通知は、NetApp Consoleを使用して設定できます。</block>
   <block id="4ecef83a6c0c3ac1ae349c42700f3f4d" category="paragraph">利用可能な通知オプションは次のとおりです： * *通知*：Workload Factoryを設定して、NetApp Consoleのベルアイコンの下に表示される通知を送信します。* *メール*：Amazon SNSの設定を必要とせずに、アカウントに関連付けられている任意のメールアドレスで通知を受け取るには、NetApp Consoleでメール通知を有効にします。* *Amazon SNS*：Workload Factoryを設定して、Amazon SNSトピックに通知を送信します。</block>
   <block id="3dba14348891216cbb525a2715282a3a" category="paragraph">NetApp Consoleがトピックに通知を送信するように設定したら、Amazon SNSドキュメントの<block ref="88c7b6108316e02c36e39863bedc2019" category="inline-link-rx"></block>に従ってトピックをサブスクライブし、Workload Factoryからの通知を受け取れるようにしてください。</block>
@@ -6967,7 +6944,6 @@
   <block id="ed39d7e152de2ada740ccd3a78afc0bb" category="list-text">OCI NSSシステムのWell-Architectedダッシュボードで、「構成」の下にある、お客様の環境に適用されない構成を選択してください。</block>
   <block id="8b253c1d4259c21c8314fc85adcb31d6" category="section-title">2026年11月1日</block>
   <block id="b6109a32079ec6b1674d08deef3b061a" category="sidebar">OCI NetAppストレージサービスの構成分析</block>
-  <block id="ccffb8af48fec4f0b06bcd53e8686fea" category="sidebar">OCI NetAppストレージサービスの構成を改善する</block>
   <block id="a2e83c1dd25f125287b17739cb38fd88" category="paragraph">SSDストレージ層の容量は、使用率が80%を超えないようにしてください。このしきい値を超えると、キャパシティプールストレージ層へのデータの読み書きに影響が出たり、ファイルシステムのスループット容量が低下したりする可能性があります。容量が不足すると、データボリュームは読み取り専用になります。新しいデータを書き込もうとするサービスも失敗します。</block>
   <block id="1e1ba6e3e89c5c46a8b08f6bb7ca5b1e" category="paragraph">始めるには、ng-CyberVault@netapp.com にメールを送信してください。</block>
   <block id="377ba154ccba26a0c8629b61ddb6ed8e" category="doc">cyber vaultでOCI NetApp ストレージサービスのデータを保護します</block>
@@ -6975,7 +6951,6 @@
   <block id="1d36752b389e26db7ea175cfa8c55520" category="paragraph">OCI NetApp Storage Serviceは、cyber vaultのソースおよびターゲットとしてサポートされています。</block>
   <block id="aef8b94004154212084538bcd066fcd4" category="sidebar">FSx for ONTAP の権限</block>
   <block id="84dd6c967c118d2d788a5e553796a8d0" category="sidebar">Workload FactoryでOCI NetApp Storage Serviceを使用する</block>
-  <block id="ce58205871372f591193549c18437f34" category="sidebar">OCI NetApp ストレージサービスリソースの管理</block>
   <block id="07cf94dbd86831dbe155ce2ae452142d" category="paragraph"><block ref="07cf94dbd86831dbe155ce2ae452142d" category="inline-link-macro-rx"></block></block>
   <block id="9f67b96a0ca41faa533cd001e1dfb1b1" category="paragraph"><block ref="9f67b96a0ca41faa533cd001e1dfb1b1" category="inline-link-macro-rx"></block></block>
   <block id="4581a492524b9d4a93455495044ffad0" category="paragraph"><block ref="4581a492524b9d4a93455495044ffad0" category="inline-link-macro-rx"></block></block>
@@ -7215,7 +7190,6 @@
   <block id="5c680c883d2069f8039766ada41f7c1f" category="list-text">ログイン資格情報トークンを更新する必要がある場合は、<block ref="6a3f89871d33c6cbc194f4f6a8275a65" category="inline-image-macro-rx" type="image"></block> メニューに*資格情報の更新*オプションもあります。</block>
   <block id="07c9285469e0d412a015459c6b074028" category="paragraph">これらの改善はボリュームの作成をサポートします。</block>
   <block id="db06a32f142ac68946cbfe43e40ea5c6" category="section-title">Flex Unifiedストレージプール上にボリュームを作成する</block>
-  <block id="60bd5f76d18d8f119896e7df8d58aaa0" category="paragraph">Volumes Explorerから、Ready Flex Unified ONTAPストレージプールにボリュームを作成できます。これにより、ONTAP CLIやREST APIを使用せずにストレージを設定できます。</block>
   <block id="bbed5b5f279448ff3707f24b0ddb68ca" category="paragraph">ファイルアクセスまたはブロックアクセスのいずれかを選択してください。ストレージプールで大容量ボリュームが有効になっている場合、ブロックアクセスは利用できません。</block>
   <block id="168ef99913caccd5df9ddbfce408f0b5" category="paragraph">ページを離れた後も、ボリュームの作成は継続されます。作成に失敗した場合、その失敗はTrackerに表示されます。</block>
   <block id="12a1786882105e20526753ae3c176f5b" category="paragraph"><block ref="12a1786882105e20526753ae3c176f5b" category="inline-link-macro-rx"></block></block>
@@ -7246,7 +7220,6 @@
   <block id="30e741198e4627f443dcd17c2f527c4d" category="list-text">*ボリュームスタイル*：SAP HANAのデータ、ログ、および共有ボリュームには、FlexVolボリュームを推奨します。</block>
   <block id="d875632931b9181d397027c5144052d9" category="list-text">*NFS TCP 最大転送サイズ*：SAP HANA を提供するストレージ VM では、NFS TCP 最大転送サイズを 262144 に設定することをお勧めします。</block>
   <block id="49eae458882854ffbf45ad02f095857f" category="list-text">*サブネットの配置*：SAP HANA を実行する EC2 インスタンスは、SAP HANA ボリュームを保持するファイルシステムと同じサブネットにデプロイすることをお勧めします。</block>
-  <block id="5487556f3fbe61724ff97f80026ed8e5" category="list-text">*アプリケーション整合性スナップショット*：SAP HANAデータボリュームを、SAP HANA用SnapCenterプラグインまたはSAP HANAデータスナップショットで保護することを推奨します。</block>
   <block id="00a8ca917beb03526b07434f6c0fb254" category="list-text">*コールドデータ階層化*：アクティブなデータベースデータがハイパフォーマンスストレージに保持されるように、SAP HANAのデータ、ログ、および共有ボリュームには「なし」の階層化ポリシーを推奨します。</block>
   <block id="ca101be566f8341257f265f448aad86e" category="section-title">優れたアーキテクチャ分析におけるKubernetesワークロードに関する新たな推奨事項</block>
   <block id="658fe045b0eab317fea6ceeedf1139cf" category="paragraph">Workload Factoryは、FSx for ONTAPファイルシステムの適切なアーキテクチャ分析に以下のKubernetes構成を含めるようになりました：</block>
@@ -7257,7 +7230,6 @@
   <block id="6e03059b15eab2e3b00b1152cf9c68c3" category="list-text">*ボリューム数*：ファイルシステムがボリューム制限に達する前にボリューム数を減らすことを推奨します。そうすることで、Kubernetes は制限に達したあとに新しい永続ボリュームを作成できます。</block>
   <block id="6ce18c9c7aa181cdb8b92986f3958778" category="list-text">*ボリューム容量のヘッドルーム*：Kubernetes永続ボリュームのバックエンドとなるボリュームについては、ボリュームのサイズを変更するのではなく、永続ボリューム要求を拡張するか、Tridentの_Autogrow Policy_を使用することを推奨します。80%のしきい値は変更されていません。</block>
   <block id="694bde8531b34682aa88439be5164604" category="inline-link-macro">FSx for ONTAP ファイルシステムのベストプラクティス推奨事項の詳細をご確認ください。</block>
-  <block id="647d1ef885ade2905f5e42571df8543c" category="paragraph"><block ref="e98a8e79880e76af427cb5e2c419d610" category="inline-link-macro-rx"></block>=== Google Cloud NetApp Volumesの機能強化</block>
   <block id="fe76b84307ab401a94c085daf29d2b48" category="paragraph">データベース環境では、NetApp SnapCenterでアプリケーション整合性スナップショットを使用して、特定の時点におけるボリュームデータの正確で信頼性の高いスナップショットを取得します。これにより、アプリケーションをスムーズに動作させ、データを保護することができます。SnapCenterは、バックアップを容易にし、データの迅速かつ正確な復元を支援することで、ダウンタイムを削減し、最も重要なワークロードを保護します。SAP HANA用SnapCenterプラグインまたはSAP HANAデータスナップショットを利用して、アプリケーション整合性スナップショットでSAP HANAデータボリュームを保護します。</block>
   <block id="71221204af18fb469d7174f96adb6d13" category="list-text">*単一のアベイラビリティゾーンでの展開*</block>
   <block id="887a8f9cf3ffb3653885eda92ecd40ac" category="paragraph">SAP HANAのデータボリュームとログボリュームを、シングルAZファイルシステム上に配置します。アベイラビリティゾーンの展開は、ボリュームを保持するファイルシステムで設定されます。</block>
@@ -7290,4 +7262,341 @@
   <block id="e189c333962545340642fba6bd3149c2" category="paragraph">SAP HANAのデータ、ログ、および共有用に別のボリュームを作成します。<block ref="07f171ac303b8ba0315395f16787cbcd" prefix=" " category="inline-code"></block>と<block ref="e0f3b24325a23b181dd85df97e9bff05" prefix=" " category="inline-code"></block>には、それぞれ専用のボリュームが必要です。<block ref="b61595b5b7b716bd6b8bd21e4fa4a3bf" prefix=" " category="inline-code"></block>と<block ref="ff0c9bc404603e49b1b7a997946668c1" prefix=" " category="inline-code"></block>はボリュームを共有できます。</block>
   <block id="5dfa35dc1dc2cbd9769017d0250a31d9" category="list-text">*サブネット配置*</block>
   <block id="cbb311b75b82ef4c8b96d795258fbed1" category="paragraph">SAP HANAを実行するEC2インスタンスを、ボリュームを保持するファイルシステムと同じサブネット（ファイルシステムの優先サブネット）にデプロイします。</block>
+  <block id="8b61aefca4adb19728c3941192fc8751" category="list-text">*アプリケーション整合性スナップショット*：SAP HANAデータボリュームを、SAP HANA用SnapCenterプラグインまたはSAP HANAデータスナップショットを使用して保護することを推奨します。</block>
+  <block id="e98a8e79880e76af427cb5e2c419d610" category="paragraph"><block ref="e98a8e79880e76af427cb5e2c419d610" category="inline-link-macro-rx"></block></block>
+  <block id="c0958d8c2ff7443c8127be9e654b5f79" category="paragraph">Volumes ExplorerからReady Flex Unified ONTAPストレージプールにボリュームを作成することで、ONTAP CLIやREST APIを使用せずにストレージをセットアップできます。</block>
+  <block id="2f41aecc905e88918d51891cf66c73ca" category="paragraph">OCI NetAppストレージサービスでは、以下の機能強化が利用可能です。</block>
+  <block id="c6878699c99ea623e1ac0c9f1cccccb1" category="section-title">OCI NSSストレージプール用のストレージVMを作成する</block>
+  <block id="b5a2ba70fec927d41da504c1a1b94fa2" category="paragraph">Workload Factoryのリソースページから、OCI NSSストレージプール用のストレージVMを作成できるようになりました。名前、<block ref="6173aa5206484b5224450952747c7148" prefix=" " category="inline-code"></block>ユーザーのパスワード、ルートボリュームのセキュリティスタイルを入力し、必要に応じてタグを追加します。Workload Factoryがストレージプール用の読み取り専用ONTAPユーザーを作成した場合、新しいストレージVM用の読み取り専用ユーザーも作成します。このタスクには、_Creation and deletion_権限ポリシーを持つ認証情報が必要です。</block>
+  <block id="a3d1ff8e9999762318268d1b4ba0b429" category="inline-link-macro">ストレージVMの作成方法</block>
+  <block id="0f23cadd4af19069d7687918f3e21ad0" category="paragraph"><block ref="0f23cadd4af19069d7687918f3e21ad0" category="inline-link-macro-rx"></block></block>
+  <block id="d1b7b3559a87769b452b33f8081d1d48" category="section-title">OCI NSSストレージプールタグの管理</block>
+  <block id="1a0b3a7cd5fe5690d41ef9ddb3e30f0d" category="paragraph">OCI NSSストレージプールのタグをインベントリから追加、編集、削除できるようになり、リソースの分類に役立てることができます。このタスクを実行するには、「操作と修復」権限ポリシーを持つ認証情報が必要です。</block>
+  <block id="32ecc51ddff1386f0ac6df8abf13a7a2" category="inline-link-macro">ストレージプールタグの管理方法を確認する</block>
+  <block id="2fd756cf1a07d476bf8ac3382d53f473" category="paragraph"><block ref="2fd756cf1a07d476bf8ac3382d53f473" category="inline-link-macro-rx"></block></block>
+  <block id="285aa347cdfcfef9fbe6a32ea31dc8a0" category="section-title">OCI NSSストレージプールのSSD容量を調整する</block>
+  <block id="3229385b5b16476d500d55bb3f1faa29" category="paragraph">使用量がしきい値を超えた場合にOCI NSSストレージプールのSSDストレージ容量を手動で増やすことや、容量が不要になった場合に減らしてコストを削減できるようになりました。このタスクには、_Operations and remediation_権限ポリシーを持つ認証情報が必要です。</block>
+  <block id="dcbb4ab71981bd3d5731bf28b78aef20" category="inline-link-macro">ストレージプールの容量を調整する方法を確認します</block>
+  <block id="8f109fb033a4cee81f43fd01b0632aad" category="paragraph"><block ref="8f109fb033a4cee81f43fd01b0632aad" category="inline-link-macro-rx"></block></block>
+  <block id="6e8ef2300071dcb26790eb7a0a5b34e0" category="section-title">OCI NSSストレージプールの自動inode管理</block>
+  <block id="e4749fd037f25272125ed70aa49f986f" category="paragraph">Workload Factoryがボリュームのinodeを自動的に管理できるようになったため、手動で監視する必要がなくなりました。Workload Factoryは30分ごとにストレージプールをスキャンします。自動inode管理は、設定した警告しきい値、しきい値の増加、および増分増加に基づいて、ボリュームあたりのinode（ファイル）数を許容限度まで増加させます。</block>
+  <block id="2237c48bb016f9ba75d5770e91ec6c4e" category="paragraph">この機能には、_操作と修復_権限ポリシーを持つリンクと認証情報が必要です。</block>
+  <block id="93c331f8f93d3d1cbb29d68c56226852" category="inline-link-macro">自動inode管理を有効にする方法を確認する</block>
+  <block id="d98bd023d542c45e8f32da54e35be53c" category="paragraph"><block ref="d98bd023d542c45e8f32da54e35be53c" category="inline-link-macro-rx"></block></block>
+  <block id="120337e726f740d154cd27ef461cb86d" category="section-title">OCI NSSボリュームの作成、表示、および削除</block>
+  <block id="6afe7dde9c88adcd029c2beb46f9c463" category="paragraph">Workload Factory のボリュームエクスプローラーから、OCI NSS ボリュームの作成、表示、削除ができるようになりました。ボリュームを作成する際には、ストレージVM、ボリュームスタイル、サイズ、ファイルアクセス（NFS、SMB/CIFS、またはその両方）またはブロックアクセス（iSCSI）を選択し、ストレージ効率、Snapshotポリシー、および階層化ポリシーを設定します。ボリュームを開いて詳細を表示したり、マウントコマンドをコピーしてNFSクライアントにボリュームをマウントしたり、SMB/CIFS共有としてマウントしたりできます。ボリュームの作成と削除には、_作成と削除_権限ポリシーを持つ認証情報が必要です。</block>
+  <block id="2410d1e640833913d69daa0a0e025ad7" category="list-text"><block ref="2410d1e640833913d69daa0a0e025ad7" category="inline-link-macro-rx"></block></block>
+  <block id="22cf60459a25b93d83f8e9ca57499ffc" category="inline-link-macro">ボリュームの詳細を表示する方法を確認します</block>
+  <block id="7908f6576296fcdc3ac165a5fc859d14" category="list-text"><block ref="7908f6576296fcdc3ac165a5fc859d14" category="inline-link-macro-rx"></block></block>
+  <block id="bbec4dae27fca5786f50f21f6c409b7a" category="inline-link-macro">mountコマンドを表示する方法</block>
+  <block id="03b8c27ae1c1f7a3c7760578ce6a60ac" category="list-text"><block ref="03b8c27ae1c1f7a3c7760578ce6a60ac" category="inline-link-macro-rx"></block></block>
+  <block id="6e213fdd4846d93f0ba2020096fd3c24" category="inline-link-macro">ボリュームを削除する方法について説明します</block>
+  <block id="23255ff634a179e563e36f3d295a9cf7" category="list-text"><block ref="23255ff634a179e563e36f3d295a9cf7" category="inline-link-macro-rx"></block></block>
+  <block id="62057409a56a93a8da19607fa9b0cf4f" category="section-title">OCI NSSボリュームの設定と容量を管理する</block>
+  <block id="96e2eb3b4b5377a35140d78085fd028a" category="paragraph">ボリュームエクスプローラーから、OCI NSSボリュームの以下の設定を管理できるようになりました。これらのタスクには、_Operations and remediation_権限ポリシーを持つ認証情報が必要です。</block>
+  <block id="649bc9c2448b0145f24bea18e07b21c3" category="list-text">*ボリューム設定*：ワークロードの変更、マウントポイント（ジャンクションパス）の管理、ボリュームタグの編集、ストレージ効率のオン/オフ切り替えを行います。</block>
+  <block id="064046da22d41d026cd61ea7126bff46" category="list-text">*ボリューム容量*：ボリュームのプロビジョニングされたサイズを増減するか、ボリュームの自動拡張をオンにして、ボリュームを最大サイズまで自動的に拡張します。</block>
+  <block id="15c18e8871672785a51c88ae1cc6fc16" category="list-text">*Snapshotポリシー*：Snapshotポリシーをボリュームに割り当てるか、削除します。</block>
+  <block id="1c6028061af46e1a07d3ded2af94863d" category="list-text">*階層化ポリシー*：SSDストレージ階層と容量プールストレージ階層間でデータを移動する階層化ポリシーを変更します。</block>
+  <block id="a15ef3ce56336128da8fce551d8ecef4" category="list-text">*NFSエクスポートポリシー*：どのNFSクライアントがボリュームにアクセスできるか、また、どのようなアクセス権を持つかを制御します。</block>
+  <block id="d44f340d404def9855371ff243666f02" category="list-text">*SMB/CIFS共有*：SMB/CIFS共有の作成、変更、削除、およびそれらにアクセスできるユーザーとグループの制御を行います。</block>
+  <block id="92f02644d31dcb70ce905a4dbd378efc" category="inline-link-macro">ボリューム設定の管理方法について</block>
+  <block id="a8592fef93750877de2e7fc1df2d9d83" category="list-text"><block ref="a8592fef93750877de2e7fc1df2d9d83" category="inline-link-macro-rx"></block></block>
+  <block id="c8dacaf7612ebe66f2013beb0d6735d3" category="inline-link-macro">ボリューム容量の管理方法を確認する</block>
+  <block id="4f768ef5e32d4a5e4788091b98223055" category="list-text"><block ref="4f768ef5e32d4a5e4788091b98223055" category="inline-link-macro-rx"></block></block>
+  <block id="74bd818fbc8d5f935db12a1c36f5e61c" category="inline-link-macro">Snapshotポリシーの割り当て方法</block>
+  <block id="0b4bb4844dcdbd406be738a55055896f" category="list-text"><block ref="0b4bb4844dcdbd406be738a55055896f" category="inline-link-macro-rx"></block></block>
+  <block id="44acc1a19460b0e70179f202d9269aa6" category="inline-link-macro">階層化ポリシーを変更する方法を確認する</block>
+  <block id="09b7565b01b557e6ef486e7ab96736fd" category="list-text"><block ref="09b7565b01b557e6ef486e7ab96736fd" category="inline-link-macro-rx"></block></block>
+  <block id="d501c6ebc0a9765e7745cd8ba0eee847" category="inline-link-macro">NFSエクスポートポリシーの管理方法を確認する</block>
+  <block id="38d5dfe89072da5869a7f561531f8864" category="list-text"><block ref="38d5dfe89072da5869a7f561531f8864" category="inline-link-macro-rx"></block></block>
+  <block id="790c1f71a8933589923f22518d11b7cb" category="inline-link-macro">SMB/CIFS共有の管理方法</block>
+  <block id="cfb4781a3f5af73da7344fbbb40a431e" category="list-text"><block ref="cfb4781a3f5af73da7344fbbb40a431e" category="inline-link-macro-rx"></block></block>
+  <block id="595240e9f1d5741613bd8960c3c06ef8" category="section-title">OCI NSSボリュームをクローンし、クローンを分割する</block>
+  <block id="0537da1ebe0bdd6ef2203a0072f6e2b6" category="paragraph">OCI NSS ボリュームをクローンして、ユーザーに本番データへのアクセス権を与えずに、テスト用の読み取り / 書き込み可能なコピーを作成できるようになりました。クローンを独立したボリュームにしたい場合は、親ボリュームから分離してください。クローン作成には、「作成および削除」の権限ポリシーを持つ認証情報が必要です。</block>
+  <block id="ceafd7c746c5edef48abb63a391ea415" category="inline-link-macro">ボリュームをクローンする方法</block>
+  <block id="e1b48e47a9741388411ed03cd0041632" category="list-text"><block ref="e1b48e47a9741388411ed03cd0041632" category="inline-link-macro-rx"></block></block>
+  <block id="4deb08b3cffe4ebe61f4cccf5139b7ec" category="inline-link-macro">クローンボリュームを分割する方法を確認します</block>
+  <block id="fe68782113f57e26a59d5ca60296ec69" category="list-text"><block ref="fe68782113f57e26a59d5ca60296ec69" category="inline-link-macro-rx"></block></block>
+  <block id="de09c1cb76147b9489ad4fcc5c3c964a" category="summary">NFSおよびSMB/CIFSクライアントにボリュームをマウントできるように、OCI NetApp Storage ServiceボリュームのマウントコマンドをNetApp Workload Factoryで取得します。</block>
+  <block id="aaa707fde627f462b7a6d08d09edaea2" category="doc">OCI NetApp ストレージサービスのボリュームデータにアクセスする</block>
+  <block id="77b6fc7b15c832c2a4c2259a3e3bd7f8" category="paragraph">ボリュームをNFSクライアントにマウントしたり、SMB/CIFS共有としてマウントしたりできるように、Oracle Cloud Infrastructure NetApp ストレージサービス（OCI NSS）ボリュームのマウントコマンドをNetApp Workload Factoryで取得します。</block>
+  <block id="fcb3a8089b81806388b6a4564a866c34" category="section-title">ボリュームのマウントコマンドを取得する</block>
+  <block id="af3da03db123af865db7405c9c657651" category="paragraph">ボリュームをSMB/CIFS共有として、またはNFSクライアント上にマウントするためのマウントコマンドを取得します。</block>
+  <block id="b1626e3d7aff34a980be4d322cd0c823" category="list-text">マウントコマンドダイアログで、*コピー*を選択して、NFSマウントポイントまたはSMB/CIFS共有のいずれかのコマンドをコピーします。コピーしたコマンドをターミナルに入力します。</block>
+  <block id="51cd519191d7fe0106ba20845d088bcc" category="paragraph">NetApp Workload Factoryがお客様のテナンシでOCI NetApp Storage Serviceリソースを導入および管理するために必要な権限を持てるように、Oracle Cloud Infrastructure（OCI）の認証情報を追加します。</block>
+  <block id="1b060de08ac18ffb7f70e07726cb7e69" category="paragraph">各権限ポリシーに必要な権限の詳細については、<block ref="38a945c438be68ca941a3b99c3bfafc5" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="9cdef767143181de6a0e7d935b04d958" category="paragraph">既存のWorkload FactoryアカウントにOCI認証情報を追加するには、「認証情報」ページを使用します。この認証情報により、Workload FactoryはOracle Cloud Infrastructure環境内のリソースとプロセスを管理するために必要な権限を取得します。</block>
+  <block id="aa07b7a378791d43f5cd3146c5037692" category="paragraph">認証情報は手動で追加します。Workload Factoryには、複数のOCI認証情報セットを追加できます。たとえば、読み取り専用権限を持つセットと、操作権限を持つセットをそれぞれ追加できます。各認証情報セットには、OCIテナントにおけるアクセス許可ポリシーとテナント間ポリシーが含まれています。</block>
+  <block id="ea0a3c488aeb838d78bf3836c5d0734f" category="paragraph">認証情報を追加する手順は3つあります：</block>
+  <block id="bf8587453c6a712653d6d1b0a93954ff" category="list-text">ステップ1：アクセス許可ポリシーを選択し、Workload FactoryからOCI IAMポリシーステートメントをコピーします。</block>
+  <block id="e9845d46c57d273f236cbef22f34aa14" category="list-text">ステップ2：Oracle Cloud Consoleでクロステナンシーポリシーを作成します。</block>
+  <block id="b0fb1e2f3c387f36b09d6b33e1ce723d" category="list-text">ステップ3：Workload Factoryから、名前とテナントOCIDを入力し、認証情報を追加します。</block>
+  <block id="8c3b123ebdd2ccc0f68805a64cd95e64" category="paragraph">テナントのルートコンパートメントでポリシーを作成する権限を持つOracle Cloud Infrastructureアカウントにログインするための認証情報が必要です。</block>
+  <block id="b403ab283f4df05608d6f869b5289e09" category="paragraph">Workload Factoryがテナント内のOCI NSSリソースにアクセスできるように、OCI認証情報を追加してください。各認証情報セットには、OCIテナントにおけるアクセス許可ポリシーとテナント間ポリシーが含まれています。</block>
+  <block id="85c06e5735df58ffa6169e6eaf3b2557" category="section-title">ステップ1：アクセス許可ポリシーを選択し、ポリシーステートメントをコピーします</block>
+  <block id="bc39b52328a5417729d46a4f31562567" category="paragraph">これらの認証情報に対するアクセス許可ポリシーを選択し、Workload Factoryが生成するOCI IAMポリシーステートメントをコピーします。</block>
+  <block id="7add2c6575785225d27520ac8261bfbe" category="list-text">メニュー<block ref="d0893c56792da060977c8f5dd5abb05a" category="inline-image-macro-rx" type="image"></block>から、*ワークロード* &gt; *管理* &gt; *認証情報*を選択します。</block>
+  <block id="03728d2741f9d2350c9c88a1e86c3af5" category="list-text">「Oracle Cloud Infrastructure NetApp Storage Serviceの認証情報の追加」ページで、「アクセス許可の設定」の各セクションに入力します。</block>
+  <block id="b54501752a49082d312a8493035d343c" category="list-text">「アクセス許可の設定」で、資格情報に対するアクセス許可ポリシーを選択します。「表示、計画、分析」がデフォルト設定です。</block>
+  <block id="2003f91bfb502ae1e437a9610fb98e7d" category="list-text">*表示、計画、分析*：OCI NSSストレージプールを表示し、システムの状態を把握し、システムの適切なアーキテクチャ分析を取得し、コスト削減の可能性を探ります。</block>
+  <block id="445b93ca15a53480dcb1a88907d1bf9c" category="list-text">*操作と修復*：ボリューム、ストレージプール、バックアップを更新し、SSD容量やinodeなどのリソースのサイズを変更し、タグを管理し、ストレージシステム構成の問題を修正します。</block>
+  <block id="4506d42fd8b0bb9d02c0a2b46412780c" category="paragraph">権限ポリシーは後で変更できるので、現在実行したいタスクに必要なポリシーを選択してください。</block>
+  <block id="b4254c2937f424ce5c714fc62cf69fc5" category="list-text">選択したポリシーに対してWorkload Factoryが生成するOCI IAMポリシーステートメントをコピーします。</block>
+  <block id="8f283542fc4f9b42d4c05011ade10896" category="section-title">ステップ2：テナント間ポリシーを作成する</block>
+  <block id="5ef2a1c48370ea4a5d33f5407e5b16fb" category="paragraph">Oracle Cloud Consoleで、選択した権限でWorkload FactoryのIDをテナントに受け入れるクロステナントポリシーを作成します。</block>
+  <block id="d9eed6967090b2dbc7df148e7f735acd" category="list-text">別のブラウザウィンドウを開き、Oracle Cloud Consoleにログインします。</block>
+  <block id="b0a4ff3543af6d91f52c09dddf01a35c" category="list-text">メニューから、*IDとセキュリティ* &gt; *ポリシー* &gt; *ポリシーの作成*を選択します。</block>
+  <block id="bfcdaa71e1acd22402e1d2fef4730b4a" category="list-text">ポリシーの名前と説明を入力してください。</block>
+  <block id="eb993f1296c31458ed85f0920eea32f8" category="list-text">*手動エディターを表示*を選択します。</block>
+  <block id="4746d0a38f7d706bd0d119df772c523f" category="list-text">ステップ1でコピーしたポリシーステートメントを貼り付け、次に*作成*を選択します。</block>
+  <block id="5dd5dda5f5cd045103fc00ebcc1e28d8" category="inline-link-macro">テナント間の信頼について</block>
+  <block id="b1d36b9b8f511c878a15990c8739ec8c" category="paragraph">オプションで、最小権限にするために、各行の<block ref="d594bbd8d6f5c737783a8e2ad4df564c" prefix=" " category="inline-code"></block>を<block ref="bdafaa95e53e38f5df7312e48cbf46a9" prefix=" " category="inline-code"></block>に置き換えます。<block ref="19cf9aece85ec2a6a2137bc767eb6587" category="inline-link-macro-rx"></block>。</block>
+  <block id="66f093aaaea4528fee3e11a8709bee3c" category="paragraph">Workload Factoryで、認証情報の名前とテナントOCIDを入力してください。</block>
+  <block id="999b5b88850a7940f598408962bf97cd" category="list-text">Workload Factoryの資格情報の追加ページで、*資格情報名*の下に、これらの資格情報に使用する名前を入力します。</block>
+  <block id="614e88b981ec313be84f5e041dee53fe" category="list-text">テナンシOCIDを入力してください。</block>
+  <block id="e1eb383782f3dd5d89ec0df4a20935d4" category="paragraph">認証情報は、それらが付与するアクセス許可ポリシーとともに、「認証情報」ページに表示されます。</block>
+  <block id="5e76525d21217472a1f4e088849712be" category="paragraph">認証情報は後で名前を変更したり削除したりできます。</block>
+  <block id="2a939e914d8ec7fb7112ca774d1b906c" category="summary">NetApp Workload FactoryでOCI NetApp Storage Serviceボリュームの階層化ポリシーを変更し、ハイパフォーマンスSSDストレージ階層と容量プールストレージ階層の間でデータを移動します。</block>
+  <block id="4ec52d2a228297b4a5b42ba633c4a3df" category="doc">Workload Factory で OCI NetApp Storage Service のボリューム階層化ポリシーを変更する</block>
+  <block id="f799e75359ca8a336f1059bcc86c5644" category="paragraph">NetApp Workload Factoryでは、Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ボリュームの階層化ポリシーを変更して、データをハイパフォーマンスなプライマリストレージ階層からセカンダリの容量プールストレージ階層へ自動的に移動させることができます。</block>
+  <block id="c86bd0fa2ec1aeb4c67dd53f4d345c26" category="paragraph">OCI NSSには、ボリュームデータを保存するための2つの階層があります：</block>
+  <block id="ba90e9845463a0b9302fe17d5ffd8815" category="list-text">Workload Factoryで<block ref="289beb0745f3805149e9d79965bc6927" category="inline-link-macro-rx"></block>する必要があります。</block>
+  <block id="0e66b58ce70099a05df3eef3947bd33a" category="list-text">*バランス型（自動）*：ユーザーインターフェイスでボリュームを作成する際のデフォルトの階層化ポリシー。頻繁にアクセスされるデータはSSDストレージ層に保持し、冷却期間終了後、アクセス頻度の低いデータとスナップショットを容量プールストレージ層に階層化します。一般的なプライマリワークロードに推奨されます。</block>
+  <block id="e170c8ba62fe4158b0178d35f9f30670" category="list-text">メニュー <block ref="d0893c56792da060977c8f5dd5abb05a" category="inline-image-macro-rx" type="image"></block> から、*ワークロード* &gt; *ボリュームエクスプローラー* &gt; *OCI NetApp ストレージサービス* を選択します。</block>
+  <block id="f9dfd6d3f276f90429f70ecfd37c194f" category="list-text">階層化ポリシーを変更するボリュームのアクション メニューを選択します。</block>
+  <block id="8b518898ab654494806b2656471d1899" category="list-text">「階層化ポリシーの変更」ページで、ソースボリュームの階層化ポリシーをコピーするか、以下の階層化ポリシーのいずれかを選択します：</block>
+  <block id="b889aacf851262893eae70af2226513e" category="summary">OCI NetApp Storage ServiceボリュームをNetApp Workload Factoryでクローンして、テスト用に元のボリュームの読み取り / 書き込みコピーを作成します。</block>
+  <block id="e76127b35d0d5e8737707e8fc0e3df9d" category="doc">OCI NetApp Storage ServiceボリュームをNetApp Workload Factoryでクローンする</block>
+  <block id="03b1df378ee7ead7c6a5bccf09a67787" category="paragraph">テスト用に元のボリュームの読み取り / 書き込み可能なコピーを作成するには、Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ボリュームのクローンをNetApp Workload Factoryで作成します。</block>
+  <block id="e2e42508b67b16064c8e27ecc20a05a5" category="paragraph">ボリュームクローニングは、FlexCloneテクノロジーを使用します。</block>
+  <block id="e8b6ba352fc3c7d592b7261b7cb4e574" category="paragraph">ボリュームをクローンすると、親ボリュームのスナップショットへの参照を持つ書き込み可能なボリュームが作成されます。クローン作成は数秒で完了します。クローンされたデータはボリュームクローン上には存在せず、親ボリューム上に存在します。クローン作成後にボリュームに書き込まれた新しいデータはすべてクローン上に保存されます。</block>
+  <block id="df4d2e22431911548ef1445502787071" category="paragraph">クローンボリュームに親ボリュームのすべてのデータと、作成後にクローンに追加された新しいデータが含まれるようにするには、親ボリュームから<block ref="ffcd2dc25b4c2d14b4a79b6644efc1a6" category="inline-link-macro-rx"></block>する必要があります。さらに、クローンが存在する親ボリュームは削除できません。親ボリュームを削除する前に、クローンを分割してください。</block>
+  <block id="060ea884b67ce9bf97100338044f049e" category="inline-link-macro">_作成および削除_のアクセス許可ポリシーで認証情報を付与する</block>
+  <block id="c2afb58242a2208b149d20f9550e87ba" category="paragraph">Workload Factoryで<block ref="048530fa2a87640729d98c389eecde66" category="inline-link-macro-rx"></block>する必要があります。</block>
+  <block id="8eebc9149994b9e6051df444322602d4" category="paragraph">ボリュームのクローンはボリュームエクスプローラーに表示されます。</block>
+  <block id="6d9ad4dfd44a9001027774d6259b4dbd" category="summary">Oracle Cloud Infrastructure NetApp Storage Serviceのストレージプール用のストレージVM（SVM）を作成して、NetApp Workload Factoryのワークロードにストレージとデータサービスを提供します。</block>
+  <block id="bf13b2c521672de4ae7dbb18eb794a06" category="doc">OCI NetApp Storage Serviceストレージプール用のストレージVMを作成する</block>
+  <block id="014e86313031db2cc00541fcb9bd07d3" category="paragraph">Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプール用のストレージVM（SVM）を作成し、NetApp Workload Factoryのストレージおよびデータサービスへの仮想アクセスをワークロードに提供します。</block>
+  <block id="81d9771d675ebdeaab662046692be657" category="paragraph">ストレージVMは、Workload Factory Storage内の各ワークロードのデータにアクセスするために使用できる、分離されたファイルサーバーです。各ストレージVMには、データの管理とアクセスを行うための独自の管理者認証情報とエンドポイントがあります。</block>
+  <block id="ece44b8c1518386557df711d789ea373" category="paragraph">クライアントおよびワークステーションは、ストレージVMのエンドポイント（IPアドレス）を介して、ストレージVMがホストするボリューム、CIFS/SMB共有、またはiSCSI LUNをマウントすることにより、OCI NSS内のデータにアクセスします。</block>
+  <block id="44c3010f3b9332a95ba0168d1fd88fb2" category="list-text">このタスクを完了するには、Workload Factory で<block ref="048530fa2a87640729d98c389eecde66" category="inline-link-macro-rx"></block>する必要があります。</block>
+  <block id="6796916110b9b7405b7b1d46bd6f9ac0" category="paragraph">Workload FactoryコンソールからストレージVMを作成できます。Codeboxで利用可能なREST APIを使用して、ストレージVMの作成を自動化することもできます。<block ref="44329893349c078b002a9faaed1054b8" category="inline-link-macro-rx"></block>。</block>
+  <block id="869a6ec50315a0c790cd05b475b1fa2f" category="list-text">ストレージVMを作成するストレージプールのアクションメニューを選択し、次に *管理* を選択します。</block>
+  <block id="6f44b2ccbbe7f032a6c22dcaf6d1a8fa" category="list-text">「ストレージVM」で、「ストレージVMの作成」を選択します。</block>
+  <block id="614209067716f6f08a27168a0d1ed745" category="list-text">*コンパートメント*：ストレージVMを作成するコンパートメントIDを選択します。</block>
+  <block id="1184cfc0754650be934cbf59b5f86c74" category="list-text">*タグ*：オプションで、ストレージVMに最大10個のタグを追加できます。</block>
+  <block id="758927799d1226878931978b5201bdde" category="inline-link-macro">OCI NetApp ストレージサービス システム設定の管理</block>
+  <block id="2e16348fb03c62bacc45337c9281bc36" category="list-text"><block ref="2e16348fb03c62bacc45337c9281bc36" category="inline-link-macro-rx"></block></block>
+  <block id="38a945c438be68ca941a3b99c3bfafc5" category="list-text"><block ref="38a945c438be68ca941a3b99c3bfafc5" category="inline-link-macro-rx"></block></block>
+  <block id="a3f03db4e6f345bd9de8f17bf80b4be1" category="summary">OCI NetApp Storage Serviceストレージプールを検出したら、NetApp Workload Factoryでボリュームを作成してデータをグループ化し、クライアントからのアクセス方法を制御します。</block>
+  <block id="915d8183ae23811435ef596129f39f47" category="doc">NetApp Workload FactoryでOCI NetApp ストレージ サービス ボリュームを作成する</block>
+  <block id="c4d76b44ee588d830e6d73296c4777a0" category="paragraph">Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプールを検出したら、データをグループ化するための仮想リソースとしてNetApp Workload Factoryでボリュームを作成します。</block>
+  <block id="f33b13b1a65357fd0512dfce254e0332" category="paragraph">OCI NSSボリュームは、データを仮想的にグループ化し、データの保存方法とデータへのアクセスタイプを決定します。ボリュームに保存されるデータは、主にSSDストレージを消費します。ボリュームの階層化ポリシーによっては、データが容量プールストレージを消費する場合もあります。ボリュームのサイズは作成時に設定し、後から変更することもできます。</block>
+  <block id="ef73cdb46c5b7b96368c2e7e2dbe28d9" category="list-text">Workload FactoryコンソールにOCI NSSストレージプールが必要です<block ref="24fb3b7844124445ee94aa052cbcde31" category="inline-link-macro-rx"></block>。</block>
+  <block id="ac8cf31165901c8d0ac10e195a672560" category="list-text">ストレージVMが必要です。<block ref="5a964b6115e60ca235986a7da9720422" category="inline-link-macro-rx"></block>。</block>
+  <block id="52f45c885acab56803914b3cbf381b44" category="list-text">ボリュームへのアクセスを設定するには、リンクを関連付ける必要があります。<block ref="e9af2ce98076e9a8dd007f2845e4e70f" category="inline-link-macro-rx"></block>。リンクを関連付けたら、このタスクに戻ってください。</block>
+  <block id="3e033fe41cd2e71e1e69fae456a2f4b6" category="list-text">選択したプロトコルのアクセスを設定する必要があります：SMB/CIFS、NFS、またはiSCSI。</block>
+  <block id="68f249297861f44282060c3ecadc3f17" category="paragraph">Workload Factoryコンソールからボリュームを作成できます。また、CodeboxでREST APIを使用して、ボリュームの作成を自動化することもできます。<block ref="9fabe4d5b0b8fefd83053a64bf35fe66" category="inline-link-macro-rx"></block>。</block>
+  <block id="64dd60718532de67079010caf6362765" category="list-text">「ボリュームの作成」ページの「一般詳細」で、以下の情報を入力してください：</block>
+  <block id="8bf6ca7d9de725072da67ede262a373d" category="list-text">*ストレージプールの詳細*：</block>
+  <block id="05e6b7f4766595e7b9a6f29e47b0ca61" category="list-text">*テナント*：ボリュームを作成するテナントを選択します。</block>
+  <block id="7ecaead340d3951cbf9ceb3c9ddfa519" category="list-text">*リージョン*：ボリュームを作成するリージョンを選択してください。</block>
+  <block id="b476f733cb40dfec6bc5599c2d843edc" category="list-text">*ストレージプール名*：ボリュームを作成するストレージプールを選択します。</block>
+  <block id="053bff57e71d1bbf4a209e16c908e61a" category="list-text">*ボリュームの詳細*：</block>
+  <block id="3cbf64febffc002b1d6fab389a8e5800" category="list-text">*ストレージVM名*：ボリュームをホストするストレージVMを選択します。</block>
+  <block id="3ee7e2c4fda466978939543cab722eb7" category="list-text">_FlexVol volume_は、ONTAPの論理ストレージの一種で、データを管理できます。FlexVolボリュームスタイルはデフォルトで選択されています。</block>
+  <block id="e63fff31ce7eab0d38d55cc086e0cc0a" category="list-text">_FlexGroupボリューム_は、高いパフォーマンスとともに自動負荷分散と拡張性を提供するスケールアウトNASコンテナです。これは、トラフィックを透過的に共有する複数のメンバーボリューム（構成要素）で構成されています。</block>
+  <block id="5049b0d26d6c5ad9069777818ed06a39" category="list-text">*Snapshotポリシー*：スナップショットの頻度と保持期間を指定するには、Snapshotポリシーを選択します。既存のスナップショット ポリシーを表示するには、<block ref="c7c147db9eb1877617032fe940467990" category="inline-link-macro-rx"></block>。</block>
+  <block id="d994115f35dd63ead30c43812e715e49" category="list-text">詳細設定で、以下の情報を入力してください。このセクションの項目は、選択したボリュームスタイルによって異なります。</block>
+  <block id="77e995ea535ad78daca6508ac827effd" category="list-text">*ジャンクション パス*：ボリュームがマウントされるストレージVMのネームスペース内の場所を入力します。デフォルトのジャンクション パスは<block ref="efef91582c9b0099c391a47d56e741d2" prefix=" " category="inline-code"></block>です。</block>
+  <block id="49b4b425304046b066c9b84e869cb440" category="list-text">*構成要素の数*：FlexGroupボリュームのみ。アグリゲートあたりの構成要素の数を入力してください。</block>
+  <block id="71184afdb91b9a3bf6c922d2a8e20c56" category="inline-link-macro">OCI NSSボリュームの詳細を表示</block>
+  <block id="e65ca8d2ed34c7da9367d270217241b6" category="list-text"><block ref="e65ca8d2ed34c7da9367d270217241b6" category="inline-link-macro-rx"></block></block>
+  <block id="bb5b05d46ead7ec3c8635e8940c54e2e" category="inline-link-macro">OCI NSSボリューム容量の管理</block>
+  <block id="7d5cc005f50a7ed233614b6a30c830ef" category="list-text"><block ref="7d5cc005f50a7ed233614b6a30c830ef" category="inline-link-macro-rx"></block></block>
+  <block id="7abb8d336e1a9bd2611b6e5b835777ab" category="inline-link-macro">OCI NSSボリューム設定の管理</block>
+  <block id="fd06bdc764d95b9c856ba7e4271ce749" category="list-text"><block ref="fd06bdc764d95b9c856ba7e4271ce749" category="inline-link-macro-rx"></block></block>
+  <block id="9dd96887cba0e3c4129daf59af09d638" category="inline-link-macro">OCI NSSボリュームを削除します</block>
+  <block id="9abd60856080b616d0eecf66e764b6e5" category="list-text"><block ref="9abd60856080b616d0eecf66e764b6e5" category="inline-link-macro-rx"></block></block>
+  <block id="7e3e0e13d9a81ad02222e369dea832c8" category="summary">レプリケーション関係を削除してクローンを分割したあと、NetApp Workload FactoryのOCI NetApp Storage Serviceストレージプールから不要なボリュームを削除します。</block>
+  <block id="efb12f746d0306a35655ed6e7852b251" category="doc">NetApp Workload FactoryでOCI NetAppストレージサービス ボリュームを削除する</block>
+  <block id="df8ab6222e90009b03947945c8780fd0" category="paragraph">Workload Factory で、スペースを解放するために、Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプールから不要になったボリュームを削除します。この操作は元に戻すことはできません。</block>
+  <block id="aecfdbc3513eed9e37d7619797c0dc5a" category="paragraph">ボリュームを削除すると、そのボリュームのローカルスナップショットはすべて完全に削除されます。</block>
+  <block id="7c01fa92dfc8af27b66b72aa398db76e" category="paragraph">レプリケーション関係が切断されるのを避けるため、ボリュームを削除する前に、このボリュームに対する既存のレプリケーション関係をすべて削除することをお勧めします。</block>
+  <block id="d0c80555ee1e4fc3e373b5b5cd70200b" category="paragraph">不変ファイルやスナップショットを含むボリュームは、保持期間が終了するまで削除できません。</block>
+  <block id="598ce47fade79ccefe9b88bdd25ae97a" category="paragraph">クローンが存在する親ボリュームは、すべてのクローンが削除されるまで削除できません。</block>
+  <block id="cf8a7a3f854d69176b07df67911f266c" category="paragraph">ボリュームを削除する前に、以下のタスクを完了してください：</block>
+  <block id="2be8f8ad4198de7f949f9c751ea74e57" category="list-text">資格情報：Workload Factoryで<block ref="048530fa2a87640729d98c389eecde66" category="inline-link-macro-rx"></block>する必要があります。</block>
+  <block id="f51096f5fc1278f9249e67147080924e" category="list-text">レプリケーション関係：ボリュームを削除する前に、このボリュームの既存のレプリケーション関係をすべて削除してください。そうすることで、破損した関係が残らないようにします。</block>
+  <block id="5902c0b59b10e65acc6dfb627dde30fc" category="inline-link-macro">クローンを分割</block>
+  <block id="e283d98e204e819578ce4f2b025d4222" category="list-text">クローン：クローンが存在する親ボリュームは削除できません。まず親ボリュームから<block ref="8c68996d2cdd2a276bd1bb5efd0621bd" category="inline-link-macro-rx"></block>。</block>
+  <block id="d322353b2fa4b25bc3416cd2f9e6f335" category="list-text">*基本操作*を選択し、次に*ボリュームの削除*を選択します。</block>
+  <block id="2feaab6393c8223cab7182677c781be6" category="list-text">ボリューム削除に関する情報を確認し、*続行*を選択します。</block>
+  <block id="8aff4bf38ea34d17aaf6d3f06dcd6d45" category="list-text">ボリュームを削除するには、「delete」と入力してください。</block>
+  <block id="1cc691c1185f9926b87e8c3464505aba" category="paragraph">Workload Factory はボリュームを削除し、ボリュームエクスプローラーから削除します。</block>
+  <block id="846687e79cdfa39e01f28043eb641d67" category="summary">OCI NetApp Storage Service ボリュームの SMB/CIFS 共有を NetApp Workload Factory で作成、変更、または削除し、アクセスできるユーザーとグループを制御します。</block>
+  <block id="6a82a686c802e1236d9061d415676be7" category="doc">NetApp Workload Factory で OCI NetApp ストレージサービス ボリュームの SMB/CIFS 共有を管理する</block>
+  <block id="21f62d2c54c1efff9983a5f5f5f735cc" category="paragraph">NetApp Workload Factoryで、Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ボリュームのSMB/CIFS共有を作成、変更、または削除します。共有にアクセスできるユーザーとグループ、およびその権限レベルを制御します。</block>
+  <block id="59e1624082494a885f361738505b1f3f" category="list-text">SMB/CIFS共有を管理するには、リンクを関連付ける必要があります。<block ref="3d8b5f4a54daf7fc368470fe5a7ec250" category="inline-link-macro-rx"></block>。リンクが関連付けられたら、このタスクに戻ってください。</block>
+  <block id="2493d3df23b2b79edf89ae713bc52d5c" category="admonition">SMB/CIFS共有を作成するには、CIFSサーバーが必要です。</block>
+  <block id="c82ac0bfe649a06e82519fc1221347b2" category="list-text">SMB/CIFS共有を作成するボリュームのアクションメニューを選択してください。</block>
+  <block id="bd0bb9e1f27dd4b7307048bde2d94870" category="list-text">*アクセス許可*：フルコントロール、読み取り / 書き込み、読み取り、またはアクセスなしを選択し、セミコロン（ ; ）で区切ってユーザーまたはグループを入力します。ユーザーとグループは大文字と小文字を区別します。ユーザーのドメインを「ドメイン\ユーザー名」の形式で含めてください。</block>
+  <block id="d85976ed2f1144dbbd2797382a0c3f5d" category="list-text">SMB/CIFS共有を変更するボリュームのアクションメニューを選択してください。</block>
+  <block id="95b77c63c8f4a77ea4b34d3539eabfc4" category="paragraph">ユーザーが不要になった場合は、ボリュームのSMB/CIFS共有を削除します。</block>
+  <block id="b7b8cd67828406120b442f6cf75eb0f0" category="list-text">SMB/CIFS共有を削除するボリュームのアクションメニューを選択してください。</block>
+  <block id="7ac482c51fb54ac73dd26abf9cd12b55" category="summary">NFSv3またはNFSv4.1を使用するOCI NetApp Storage ServiceボリュームのNFSエクスポートポリシーを、NetApp Workload Factoryで管理します。</block>
+  <block id="db40ab5dc1b6c383012a6254560a1944" category="doc">OCI NetApp Storage ServiceボリュームのNFSエクスポートポリシーを管理する（NetApp Workload Factory）</block>
+  <block id="a6e99fb99dca42b91522dbc06d048116" category="paragraph">NFSv3またはNFSv4.1を使用するOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ボリュームのNFSエクスポートポリシーをNetApp Workload Factoryで管理し、どのクライアントがボリュームにアクセスできるか、およびどのようなアクセス権限を持つかを制御します。</block>
+  <block id="dbbcd7344c5daaecdd41a83363d9a42d" category="paragraph">ボリュームのエクスポートポリシーを管理するには、クライアント仕様、アクセス制御、スーパーユーザーアクセス、NFSバージョンなどを詳細に記述したエクスポートポリシールールを追加する必要があります。複数のエクスポートポリシールールを追加し、ルールの優先順位を設定できます。</block>
+  <block id="acb294f10d5087a552f833a5ffe0ad31" category="list-text">NFSエクスポートポリシーを管理するには、リンクを関連付ける必要があります。<block ref="3d8b5f4a54daf7fc368470fe5a7ec250" category="inline-link-macro-rx"></block>。リンクが関連付けられたら、このタスクに戻ってください。</block>
+  <block id="1fc3e502edc6924118e9d0f5d20f36ec" category="list-text">「@」文字で始まるネットグループ名</block>
+  <block id="ce552d0c5db014a81fe5afd4943c1556" category="list-text">ドメイン名の前にピリオド「.」が付いている場合</block>
+  <block id="538676e8d2e5bb37cb96ff54e3212a69" category="list-text">「詳細操作」を選択し、「NFSエクスポートポリシーの管理」を選択します。</block>
+  <block id="59db2e7943b7e0bb339227b3bee9d0f2" category="list-text">NFSエクスポートポリシーの管理ページで、以下の情報を入力してください：</block>
+  <block id="375652a20d71148119fd23326b50236f" category="list-text">*エクスポートポリシールールの追加*：以下の詳細を入力し、#1を最優先のルールとして順位付けしてください。</block>
+  <block id="1b2ac41424d2f64a7b85c4930f8a319b" category="summary">OCI NetApp Storage Serviceボリュームにスナップショットポリシーを割り当てるか、ポリシーを削除する作業をNetApp Workload Factoryで行い、システムがボリュームのスケジュールされたスナップショットを作成するようにします。</block>
+  <block id="cbdfe8749faf0491b68288a168abf5a1" category="doc">OCI NetApp ストレージサービス ボリュームのスナップショット ポリシーを管理する</block>
+  <block id="623c815166d833f1efd06e10ac374e3b" category="paragraph">NetApp Workload FactoryでOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ボリュームにスナップショットポリシーを割り当てて、ボリュームのスケジュールされたスナップショットを作成します。スナップショットポリシーは、システムがボリュームのスナップショットを作成する方法を定義します。</block>
+  <block id="cd6dd23f824fe6aa9f51930662759302" category="paragraph">OCI NSSストレージプール内のボリュームに対するスナップショットポリシーは、ストレージVMレベルで管理されます。</block>
+  <block id="2e4095effb9dde4a4c2801ec356eaff1" category="list-text">スナップショットポリシーを割り当てるには、リンクを関連付ける必要があります。<block ref="3d8b5f4a54daf7fc368470fe5a7ec250" category="inline-link-macro-rx"></block>。リンクを関連付けたら、このタスクに戻ってください。</block>
+  <block id="6b2d94a168929b0d4f1e4a77ed282bfc" category="list-text">スナップショットポリシーを割り当てるボリュームのアクションメニューを選択します。</block>
+  <block id="f2efe5dd9c6402fd98f0c5e405332357" category="list-text">*詳細操作*を選択し、次に*スナップショットポリシーの割り当て*を選択します。</block>
+  <block id="4a08cdfe80a05cb4ee7123ca0975e48a" category="list-text">スナップショットポリシーの割り当てダイアログで、ボリュームに割り当てるスナップショットポリシーを選択し、ポリシーのスケジュールを確認します。</block>
+  <block id="21cdcd0d506ae0a4417ffbb1325f31fd" category="paragraph">ボリュームの定期的なスナップショットが不要になった場合は、ボリュームからスナップショットポリシーを削除してください。</block>
+  <block id="517fb040a13bb6533ffb0ec5779475b0" category="inline-xref">ボリュームにスナップショットポリシーを割り当てる</block>
+  <block id="de1bd687273d989a9d09aa11496b48f9" category="list-text">「スナップショットポリシーの割り当て」ダイアログが開くまで、<block ref="00ce37cf86423c18d08e09eefa746396" category="inline-xref-macro-rx"></block>の手順に従います。</block>
+  <block id="b10bbab1590e391289379b3fee8e1117" category="summary">Oracle Cloud Infrastructure NetApp Storage ServiceストレージプールのSSDストレージ容量を調整し、NetApp Workload Factoryで自動inode管理を有効にします。</block>
+  <block id="6a67677893969c69f33419557533e3df" category="doc">NetApp Workload FactoryでOCI NSSストレージプールの容量とinodeを管理する</block>
+  <block id="0efe58a54599e81cd3be17095bc94b76" category="paragraph">アクティブなワーキングセットが変化するワークロードのニーズに合わせて、NetApp Workload FactoryのOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプールのソリッドステートドライブ（SSD）ストレージ容量を調整します。使用量がしきい値を超えた場合は容量を増やし、ワーキングセットが必要ない場合は容量を減らしてコストを削減します。また、自動inode管理を有効にして、ボリュームあたりのinode数を許容上限まで増やすこともできます。</block>
+  <block id="2a30d5e4df688ab1b2ca79de7f4b2c63" category="section-title">ストレージプールの容量を手動で調整する</block>
+  <block id="7fb44bd9d85bd346b8b5033258826b8a" category="paragraph">弾力的なストレージプール容量を使用すると、ワークロードのニーズに合わせてストレージプールの容量を動的に調整できます。</block>
+  <block id="d702af2e56b45147a7a420365e701dbc" category="list-text">このタスクを完了するには、Workload Factory で<block ref="289beb0745f3805149e9d79965bc6927" category="inline-link-macro-rx"></block>する必要があります。</block>
+  <block id="3e60d1f59d90064c4da7165a3dd50d6e" category="list-text">容量を調整するストレージプールのアクションメニューを選択し、次に*管理*を選択します。</block>
+  <block id="f66d4b5864de40b0a351d8c03b5b846f" category="list-text">情報と構成の下で、*容量配分*の行にカーソルを合わせ、鉛筆アイコンを選択します。</block>
+  <block id="01323664da9bc85363cf1e5de4a0039e" category="list-text">*SSD容量の調整*ダイアログで、*プロビジョニング済み容量*に数値を入力します。</block>
+  <block id="b028d373c72d0a359440d48380a30b18" category="paragraph">ストレージプールのSSD容量が新しい値に調整されます。</block>
+  <block id="e894990c017f25cbd13c9cea53a4679e" category="section-title">inode管理を有効にする</block>
+  <block id="3e78db2a6f80b9e16d5bc8ba422e680a" category="paragraph">Workload Factoryは、OCI NSSストレージプールを30分ごとにスキャンし、利用可能なボリュームinodeを確認し、増分inodeを追加する必要があるかどうかをチェックします。カウントは、自動inode管理のしきい値に基づいて増加します。</block>
+  <block id="046848bd3a652556bd1bf342823d8da0" category="list-text">ボリュームinodeを自動的に管理するには、リンクを関連付ける必要があります。<block ref="3d8b5f4a54daf7fc368470fe5a7ec250" category="inline-link-macro-rx"></block>。リンクを関連付けたら、このタスクに戻ってください。</block>
+  <block id="44cb189ea526713d1f253146f68542f4" category="list-text">自動inode管理を有効にするストレージプールのアクションメニューを選択し、次に*管理*を選択します。</block>
+  <block id="0d45afbbe3e25a6bb818001f5e863705" category="list-text">「情報と構成」の下にある「自動inode管理」の行にカーソルを合わせ、鉛筆アイコンを選択します。</block>
+  <block id="5cc28083566121fcc008e3e0e244668a" category="list-text">*自動inode管理*ダイアログで、以下の情報を入力してください：</block>
+  <block id="50025d40f971e81f20e7c9564c007942" category="list-text">*しきい値の増加*：ボリュームあたりのinode（ファイル）数の最大増加率を入力してください。</block>
+  <block id="637eaabab847c27a5266da52c7e59aa5" category="list-text">*段階的増加*：iノード（ファイル）の数を段階的に増加させる割合を入力してください。</block>
+  <block id="f3b143a9de0f13fef67e84a07c63991e" category="paragraph">ストレージプールでは、自動inode管理が有効になっています。</block>
+  <block id="bfe91df2f9625f40dd5cfee480e82027" category="list-text"><block ref="bfe91df2f9625f40dd5cfee480e82027" category="inline-link-macro-rx"></block></block>
+  <block id="bf7e7c666f3490d14d171c22baf48a8f" category="inline-link-macro">リンクを使用してOCI NSSシステムに接続する</block>
+  <block id="a3ae04c8d5cbd2e8034f9b80e566d7ae" category="list-text"><block ref="a3ae04c8d5cbd2e8034f9b80e566d7ae" category="inline-link-macro-rx"></block></block>
+  <block id="d7d71599e0f0b5edacb405e339b2c1b4" category="summary">OCI NetApp ストレージサービスシステムのストレージプールタグを、NetApp Workload Factoryで管理します。</block>
+  <block id="4efea3c5ca084c9b0cda15dc08ea8d6e" category="doc">NetApp Workload FactoryでOCI NetApp ストレージサービスのシステム設定を管理する</block>
+  <block id="c985fc16ecaecfbe3faafe26985328b0" category="paragraph">タグを使用してリソースを整理するために、Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）システムの設定をNetApp Workload Factoryで管理します。</block>
+  <block id="d330ecd0c0413efef0c8dc0e1e6295ed" category="paragraph">タグは、リソースを分類するのに役立ちます。NetApp Workload Factoryでは、ストレージプールのタグをいつでも追加、編集、削除できます。</block>
+  <block id="b5a19e1eca928ec2881117addf4e6af3" category="list-text">*インベントリ*で、更新するストレージプールのオプションメニューを選択し、*ストレージプールタグの管理*を選択します。</block>
+  <block id="11f977ed0c3c52f481cf992261eb1b08" category="list-text">「ストレージプールタグの管理」ダイアログで、必要に応じてタグを追加、編集、または削除します。</block>
+  <block id="f19b2be68746ee4e7eff4ca687e9559e" category="inline-link-macro">Workload FactoryのAIエージェントについて</block>
+  <block id="1f258c8561227fca4e401027d6141589" category="list-text"><block ref="1f258c8561227fca4e401027d6141589" category="inline-link-macro-rx"></block></block>
+  <block id="530d6dca6aee67b7402b0182042d46ef" category="summary">OCI NetApp ストレージサービスのボリュームサイズを手動で調整するか、NetApp Workload Factoryでボリュームの自動拡張を有効にします。</block>
+  <block id="e11e212119e3ec9a011f764b0feab863" category="doc">OCI NetApp Storage Serviceのボリューム容量をNetApp Workload Factoryで管理する</block>
+  <block id="72b8b993fd2f58309e12229347549b3f" category="paragraph">Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）のボリューム容量は、ニーズの変化に合わせてNetApp Workload Factoryで調整できます。ボリュームサイズを手動で増減するか、ボリュームの自動拡張をオンにして、Workload Factoryに容量管理を任せることができます。</block>
+  <block id="43019896dec21cf294f043869a0c33c3" category="section-title">ボリュームの自動拡張を設定</block>
+  <block id="dc5adf31b8250058286956cc93478132" category="list-text">ボリュームの自動拡張を有効にするには、リンクを関連付ける必要があります。<block ref="3d8b5f4a54daf7fc368470fe5a7ec250" category="inline-link-macro-rx"></block>。リンクを関連付けたら、このタスクに戻ってください。</block>
+  <block id="b257106d0188d8bb262d3853a805ec0e" category="list-text">変更したいボリュームのアクションメニューを選択してください。</block>
+  <block id="976cc2d757a2c71442007a161b30f5b8" category="paragraph">ボリュームの最大拡張サイズと単位を指定します。最大拡張サイズは、現在のボリュームサイズより小さくすることはできません。</block>
+  <block id="796d80c3f84af944fb931572d62289b9" category="paragraph">ボリュームのプロビジョニングサイズを増減することで、ボリューム容量を調整できます。</block>
+  <block id="9f3b23b74391028d8baa89f340a7a030" category="list-text">ボリューム容量を調整するには、リンクを関連付ける必要があります。<block ref="3d8b5f4a54daf7fc368470fe5a7ec250" category="inline-link-macro-rx"></block>。リンクを関連付けたら、このタスクに戻ってください。</block>
+  <block id="cf9e71a37f86278966c035df0f92fdfc" category="inline-link-macro">OCI NSSストレージプールの容量とinodeを管理する</block>
+  <block id="b76391872b87be078b495b4e844ebd31" category="list-text"><block ref="b76391872b87be078b495b4e844ebd31" category="inline-link-macro-rx"></block></block>
+  <block id="17cc6750b1b7e8e8b266fada5d3cd08c" category="summary">OCI NetAppストレージサービスボリュームを対象に、NetApp Workload Factoryでボリュームタグを編集してストレージ効率を設定します。</block>
+  <block id="e38701e5774683afcd370a1b119d8dd1" category="doc">NetApp Workload Factory での OCI NetApp ストレージサービスのボリューム設定の管理</block>
+  <block id="e054f2c1cae4ac7d5d0fe2add7fe03c4" category="paragraph">Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）のボリューム設定を、組織のニーズに合わせてNetApp Workload Factoryでカスタマイズします。ボリュームタグを編集してリソースを分類したり、ストレージ効率を設定してスペースとコストの節約を最適化したりできます。</block>
+  <block id="204c6a927fa2852aabef359725cf8b98" category="paragraph">これらのタスクを完了するには、Workload Factoryで<block ref="289beb0745f3805149e9d79965bc6927" category="inline-link-macro-rx"></block>する必要があります。</block>
+  <block id="f734743605552a23e23b3472fe4f8c34" category="paragraph">タグは、リソースを分類するのに役立ちます。NetApp Workload FactoryのOCI NSSボリュームのボリュームタグは、いつでも追加、編集、削除できます。</block>
+  <block id="178551700d779652373d8b092e4bcb28" category="list-text">タグを変更したいボリュームのアクションメニューを選択してください。</block>
+  <block id="9cc99dadc14bc520a81b2a84e58d5f57" category="list-text">*基本操作*を選択し、*ボリュームタグの管理*を選択します。</block>
+  <block id="084556c41eec330b6dabefecd3cc0b4b" category="list-text">ボリュームタグの管理ページで、タグの追加、編集、または削除を行います。</block>
+  <block id="6415db99e2c59503028b6b5bdd0e1e85" category="section-title">ボリュームストレージ効率を設定</block>
+  <block id="9cc7ccca0ff0a5fa68a113810ffcd2b5" category="paragraph">ボリューム作成後に、ストレージ効率を有効または無効にすることができます。</block>
+  <block id="3af33771821ee804e8f7f72f35b5bb17" category="list-text">ストレージ効率設定を更新したいボリュームのアクションメニューを選択してください。</block>
+  <block id="1911fcb0706b78423d851ab6409b32f9" category="inline-link-macro">OCI NSSボリュームを作成する</block>
+  <block id="ab745f1633a3c7912ac1587d4443df48" category="list-text"><block ref="ab745f1633a3c7912ac1587d4443df48" category="inline-link-macro-rx"></block></block>
+  <block id="a4faca3319f85bae1eea41e243b35016" category="inline-link-macro">OCI NSSボリュームの階層化ポリシーを変更する</block>
+  <block id="e066ab5934e481cff805e4f2def49504" category="list-text"><block ref="e066ab5934e481cff805e4f2def49504" category="inline-link-macro-rx"></block></block>
+  <block id="f4b95c7459b1aaf322847ebc326f7e99" category="summary">Oracle Cloud Infrastructure NetApp Storage Serviceの権限、およびNetApp Workload Factoryがお客様のOCIテナンシ内のリソースにアクセスするために必要となるテナント間IAMポリシーを確認してください。</block>
+  <block id="090e213a68e49d514e3072fdd132e6de" category="paragraph">お客様のテナンシ内のOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）リソースを管理するためにNetApp Workload Factoryで必要となるIAMポリシーと権限を確認します。この情報を使用して、Workload Factoryへのアクセスを許可するクロステナンシポリシーを作成します。</block>
+  <block id="1f9a9fba7a14cd11bad50120e99c1a42" category="paragraph">Workload Factory ID をテナントに受け入れるクロステナントポリシーを作成すると、Workload Factory はその NetApp ID として OCI API を呼び出します。OCI は、各リクエストをお客様が付与した権限と照合します。</block>
+  <block id="f6d7cd895a5b78b97bdb5df15707f57b" category="paragraph">NetAppは、NetAppが所有するOCIテナンシで<block ref="f63a6c03aa486b2bcf7020e121191309" prefix=" " category="inline-code"></block>グループを運用します。テナンシのルートコンパートメントで、このグループに対してテナンシ内で限定的かつ明示的な権限セットを付与するテナンシ間ポリシーを設定します。OCIは、すべてのAPI呼び出しをこのポリシーに照らして評価します。お客様はいつでもポリシーを監査し、取り消すことができます。</block>
+  <block id="f8cc427d88e70778f535e7416b2d1cc9" category="paragraph">オプションで、最小権限にするには、各ポリシー行の「in tenancy」を「in compartment &lt;name&gt;」に置き換えます。</block>
+  <block id="8d060a8c4d65e4c961e1476b22150678" category="paragraph">そのポリシーは、テナントのルートコンパートメントに作成してください。このポリシーには、Workload Factoryが使用できる正確な権限が記載されており、OCIは各APIリクエストをこのポリシーと照合します。OCI Consoleでポリシーを確認し、いつでも取り消してアクセスを停止できます。</block>
+  <block id="e25af0480ccd675b6ee559cd052cb45b" category="paragraph">以下のアクセス許可ポリシーが利用可能です：</block>
+  <block id="44dfaa2bdc05adb2dba3889b32d498a1" category="list-text">*運用と修復*：ストレージシステムの容量調整やストレージシステム構成の問題修正など、運用上のタスクを実行します。</block>
+  <block id="cea44dd95c7e33349a07f5d1e7dd5c85" category="paragraph">各権限、その目的、およびそれを含む権限ポリシーを確認してください。</block>
+  <block id="2eab54df2de6a7a3bf5cb0032da8d282" category="example-title">OCI NetApp ストレージサービスの権限一覧表</block>
+  <block id="6a61982dbf896416e7b7857a31af860f" category="cell">テナンシの詳細を表示</block>
+  <block id="6e4e8c67855795063cfe2770b0bccead" category="cell">テナンシを検査する</block>
+  <block id="d678e4aa669a01f41e3de2c08babbdb3" category="cell">コンパートメントの表示</block>
+  <block id="f5223171ad1bebe205bbe321bf082e21" category="cell">コンパートメントの読み取り</block>
+  <block id="3fd991f28fcc6da1bf130df7e174d985" category="cell">コンピューティングインスタンスを表示する</block>
+  <block id="b13cd8851256386695df49fd231f3e9f" category="cell">インスタンスファミリーを読み込む</block>
+  <block id="76ea5303135be1f4b86e337a62222958" category="cell">ストレージリソースのメトリックを表示する</block>
+  <block id="b7c87e4ceffc7b6aaa8a1cb21de07489" category="cell">読み取りメトリクス</block>
+  <block id="c6dc4ea09946f07930549f038558a72f" category="cell">ログの内容を読み取る</block>
+  <block id="9b740f32cddd63ed1a0a3a08f1b677cd" category="cell">ログコンテンツの読み取り</block>
+  <block id="a74f9f7b2e140b6baf7cd228f441b9dc" category="cell">ネットワークリソースを使用する</block>
+  <block id="d1e1403a85fd4e3840ce0fb66afbf522" category="cell">virtual-network-familyを使用する</block>
+  <block id="3a06450d0a86910398685911934c1528" category="cell">ファイルストレージリソースを表示する</block>
+  <block id="c735ade3b8f8671e6ab3e35a51a65a7b" category="cell">ファイルファミリーを読み込む</block>
+  <block id="5b1f76f034e59064c929ac9f7ce335aa" category="cell">リンク機能を管理する</block>
+  <block id="7849724ba7592309e4fa55c4e45869bd" category="cell">機能ファミリーを管理する</block>
+  <block id="3865b6d2774a813d2774351a0f6386e9" category="cell">ロググループを表示する</block>
+  <block id="1598fb6041bd454dd927aefb62061188" category="cell">ロググループを読み取る</block>
+  <block id="eedb432e7d8a7880eb942cc52ad3fb2d" category="cell">ストレージプールを表示する</block>
+  <block id="5c15edbae4d50e7b4a8ba145f006cdfb" category="cell">netapp-storage-pool を読み込む</block>
+  <block id="bf3886af02234648c23fa9704196434e" category="cell">ストレージVMを表示する</block>
+  <block id="06e65ae8acaaa16866e27c0c88fcb1d2" category="cell">read netapp-svm</block>
+  <block id="73f9fbf8aa420f5beded3b1a5a23414b" category="cell">作業依頼を表示する</block>
+  <block id="92bb572d5d1efbdbc041dda7b98da5a4" category="cell">netapp-work-request を読み込む</block>
+  <block id="26b3f6e9e378099432f44afa38053350" category="summary">Oracle Cloud Infrastructure NetApp ストレージサービスの利用を NetApp Workload Factory で開始するには、認証情報の追加、リンクの作成、およびストレージシステムの検出を行います。</block>
+  <block id="13176ff3af9d2635c1959124aab044e5" category="doc">OCI NetAppストレージサービスのクイックスタート（NetApp Workload Factory）</block>
+  <block id="440bb38ff229adb1424ea08c669c0bc8" category="paragraph">Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）の利用をNetApp Workload Factoryで開始するには、認証情報と権限を追加し、必要に応じてリンクを作成し、ストレージシステムを作成または検出して、OCI NSSリソースの管理を開始できるようにします。</block>
+  <block id="aff6fa6ed6f76e81ab57971c2e2ec90b" category="paragraph"><block ref="8e78b98d3ec3e8310cb1961b36d417e0" category="inline-link-macro-rx"></block>。認証情報の追加には、ワークロード機能の選択と、必要な権限に対するIAMポリシーの作成が含まれます。</block>
+  <block id="2b913de0eb628919bdfdc9a941ae8854" category="paragraph">この手順は任意です。NetApp Consoleから一部の管理タスクを実行するには、NetApp Workload Factoryリンクが必要です。_link_は、OCI Functionsを使用して、OCI NSSシステムとの信頼関係と接続を確立します。</block>
+  <block id="6792209dab02bb0f6f32ae59b05d7913" category="paragraph">Workload FactoryでOCI NSSリソースの管理を開始するには、ストレージプールを検出します。<block ref="7532dfde8c533672ea63a5b546224a97" category="inline-link-macro-rx"></block>で、*ストレージ*、*管理*、*Discoverable systems*の順に選択します。<block ref="24fb3b7844124445ee94aa052cbcde31" category="inline-link-macro-rx"></block>。</block>
+  <block id="949ad27d95e4004c303e949b77be1710" category="summary">クローンされたOCI NetApp Storage ServiceのFlexVol volumeをNetApp Workload Factoryで親ボリュームから分割し、クローンを通常の読み取り / 書き込みFlexVol volumeにします。</block>
+  <block id="bede7ee78ea1b1feefe5197389a75284" category="doc">クローンされたOCI NetApp ストレージサービスボリュームをNetApp Workload Factoryで分割する</block>
+  <block id="c004aa25a194618a82e47b511cc3bf6b" category="paragraph">クローンされた Oracle Cloud Infrastructure NetApp Storage Service （OCI NSS） FlexVol volume を親ボリュームからスプリットして、NetApp Workload Factory でクローンを通常の読み取り / 書き込み FlexVol volume にします。</block>
+  <block id="888f7a1658a81737e337a260770c0275" category="paragraph">スプリット中は、クローンと親の両方でデータにアクセスできます。スプリット処理ではメタデータのみが更新され、必要なI/Oは最小限です。データブロックはコピーされません。</block>
+  <block id="028c40c53509ac08f9f4b412c95c11fe" category="paragraph">これらの条件は、クローン スプリット処理に適用されます：</block>
+  <block id="cd40eb6eb4b7b333b64eda96179b9b6f" category="list-text">スプリット処理中は、FlexCloneボリュームの新しいスナップショットを作成できません。</block>
+  <block id="ea6a0197e9e592b98be457093a933a72" category="list-text">FlexCloneボリュームがデータ保護関係に属している場合、FlexCloneボリュームを親ボリュームから分割することはできません。</block>
+  <block id="c068147ac3e67fabd4de53ecea7fdcf4" category="paragraph">クローンボリュームを分割する前に、以下の要件を満たしてください：</block>
+  <block id="c66533925504a221279c5747c41db8d5" category="list-text">クローンされたボリュームをスプリットするには、リンクを関連付ける必要があります。<block ref="3d8b5f4a54daf7fc368470fe5a7ec250" category="inline-link-macro-rx"></block>。リンクを関連付けたら、このタスクに戻ってください。</block>
+  <block id="345009f1c1c55222597a70e76e94a605" category="list-text">スプリットするクローンボリュームのアクションメニューを選択します。</block>
+  <block id="941159f93a7ad3f349ec2dc3995575ce" category="list-text">ボリューム分割ダイアログで、分割を確定します。</block>
+  <block id="14db6f1f3b6b0b74ee1ecc27ed648a51" category="paragraph">クローンされたボリュームは親ボリュームから分離され、Volumesエクスプローラに通常のFlexVol volumeとして表示されます。</block>
+  <block id="c0d6b469185342323390f979d0d2fc26" category="summary">OCI NetApp Storage Serviceのストレージプール内のボリュームとその詳細を、NetApp Workload FactoryのVolumesエクスプローラで表示します。</block>
+  <block id="06ddfbb70560cc4669dbd368aa89d41a" category="doc">OCI NetAppストレージサービスのボリュームの詳細をNetApp Workload Factoryで表示する</block>
+  <block id="93f03b5dd162bed1243bedfb9f7c246e" category="paragraph">各ボリュームがどのように構成されているかを確認できるように、NetApp Workload FactoryでOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプール内のボリュームとその詳細を表示します。</block>
+  <block id="c223b7ac4c24cf0e2b42d4f5c6be6441" category="inline-link-macro">_表示、計画、分析_権限ポリシーで資格情報を付与する</block>
+  <block id="34dee9fdfb94298cb03d1187763ac144" category="paragraph">Workload Factoryで<block ref="a6d355901b639d229c6df0931246291b" category="inline-link-macro-rx"></block>する必要があります。</block>
+  <block id="cb387d873a4b1bd17e081c041bf4e99e" category="list-text">ボリューム名、ストレージプール、ストレージVM、プロトコル、容量などの詳細を示すボリュームテーブルを確認してください。</block>
+  <block id="ea6812e30cc45526436f048ccd5f572c" category="list-text">ボリュームのアクションメニューを選択し、次に*基本アクション*を選択し、最後に*ボリュームの詳細を表示*を選択します。</block>
+  <block id="b8d6ca04166532e7b59a1c6e87c30636" category="paragraph">ボリュームの詳細には、以下のセクションが含まれます：</block>
+  <block id="2c7c359dfeeb0109ac63a831c72c76d1" category="list-text">一般情報</block>
+  <block id="f0bac093bb884df2891d32385d053788" category="list-text">Distribution</block>
+  <block id="7746816aa0289a334a323076c8c2dda4" category="list-text">消費</block>
+  <block id="bf733d8a933c1601697f364223fc7ecb" category="list-text">アクセス</block>
+  <block id="83f1d9ca1a0c4c2fc51a371c0d773f76" category="list-text">保護</block>
+  <block id="3416bbe611d61b114b397ac04a76f64b" category="list-text"><block ref="3416bbe611d61b114b397ac04a76f64b" category="inline-link-macro-rx"></block></block>
+  <block id="59bbca898c560d9c9e7282adcd7eb269" category="sidebar">FSx for ONTAP のクイックスタート</block>
+  <block id="ec9ebf08a35e7763ec42c9ca8bbe6636" category="sidebar">Workload FactoryアカウントにAWS認証情報を追加する</block>
+  <block id="7f0d95deca8d1d701f79603dcb5fa139" category="sidebar">Workload FactoryアカウントにOCI認証情報を追加します</block>
+  <block id="3009a9d05be0294d5b848644b06cd643" category="sidebar">OCIストレージプールの検出</block>
+  <block id="9010d67253947576c69ded85d9f80973" category="sidebar">リンクを使用してストレージシステムに接続する</block>
+  <block id="891f5e381c1269a6cf8a1731c16049a3" category="sidebar">Workload Factory で OCI NetApp ストレージサービスを管理する</block>
+  <block id="5bd7a1b91fdbb06862dd360b4536dbf4" category="sidebar">ストレージプールのベストプラクティスを導入する</block>
+  <block id="98282fc52ae42c2fa4d8addf091470c2" category="sidebar">適切に設計されたストレージプール構成を実装する</block>
+  <block id="feb5b4eb2cc5b071950e00ce0dc0bf5b" category="sidebar">ストレージプールを管理する</block>
+  <block id="c1b2eeb6111a978d99988c8b40b18274" category="sidebar">ストレージプールの容量とinodeを管理する</block>
+  <block id="bff38dcfa66c3d8d469fcf42b62b9ba1" category="sidebar">ストレージプール設定の管理</block>
 </blocks>

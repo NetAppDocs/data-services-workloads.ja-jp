@@ -1,0 +1,29 @@
+---
+sidebar: sidebar 
+permalink: oci/access-data.html 
+keywords: access data, mount point, mount command, mount volumes, mount clients, nfs, smb, cifs, oci nss, oracle cloud infrastructure 
+summary: NFSおよびSMB/CIFSクライアントにボリュームをマウントできるように、OCI NetApp Storage ServiceボリュームのマウントコマンドをNetApp Workload Factoryで取得します。 
+---
+= OCI NetApp ストレージサービスのボリュームデータにアクセスする
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ボリュームをNFSクライアントにマウントしたり、SMB/CIFS共有としてマウントしたりできるように、Oracle Cloud Infrastructure NetApp ストレージサービス（OCI NSS）ボリュームのマウントコマンドをNetApp Workload Factoryで取得します。
+
+
+
+[[get-the-mount-command-for-a-volume]]
+== ボリュームのマウントコマンドを取得する
+
+ボリュームをSMB/CIFS共有として、またはNFSクライアント上にマウントするためのマウントコマンドを取得します。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* を選択します。
+. ボリュームのアクションメニューを選択し、*基本アクション*、*マウントコマンドの表示*の順に選択します。
+. マウントコマンドダイアログで、*コピー*を選択して、NFSマウントポイントまたはSMB/CIFS共有のいずれかのコマンドをコピーします。コピーしたコマンドをターミナルに入力します。
+. 「閉じる」を選択します。
+

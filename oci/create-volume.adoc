@@ -1,0 +1,101 @@
+---
+sidebar: sidebar 
+permalink: oci/create-volume.html 
+keywords: create volume, oci nss volume, flexvol, flexgroup, nfs, smb, cifs, iscsi, oci nss, oracle cloud infrastructure 
+summary: OCI NetApp Storage Serviceストレージプールを検出したら、NetApp Workload Factoryでボリュームを作成してデータをグループ化し、クライアントからのアクセス方法を制御します。 
+---
+= NetApp Workload FactoryでOCI NetApp ストレージ サービス ボリュームを作成する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプールを検出したら、データをグループ化するための仮想リソースとしてNetApp Workload Factoryでボリュームを作成します。
+
+
+
+[[about-this-task]]
+== タスク概要
+
+OCI NSSボリュームは、データを仮想的にグループ化し、データの保存方法とデータへのアクセスタイプを決定します。ボリュームに保存されるデータは、主にSSDストレージを消費します。ボリュームの階層化ポリシーによっては、データが容量プールストレージを消費する場合もあります。ボリュームのサイズは作成時に設定し、後から変更することもできます。
+
+ボリュームには以下のプロトコルを使用できます：
+
+* SMB/CIFS：Windowsオペレーティングシステム向けのファイル ストレージ プロトコル
+* NFS：Unixオペレーティングシステム向けファイル ストレージ プロトコル
+* iSCSI：ブロックストレージ プロトコル
+
+
+
+
+[[before-you-begin]]
+== 開始する前に
+
+ボリュームを作成する前に、以下の前提条件を確認してください。
+
+* Workload FactoryコンソールにOCI NSSストレージプールが必要ですlink:create-discover-systems.html["OCI NSSストレージシステムを検出する方法について説明します"]。
+* ストレージVMが必要です。link:create-storage-vm.html["ストレージVMの作成方法"]。
+* Workload Factoryでlink:add-credentials-oci.html["_作成および削除_のアクセス許可ポリシーで認証情報を付与する"^]する必要があります。
+* プロトコル アクセスについては、以下の項目を完了してください：
++
+** ボリュームへのアクセスを設定するには、リンクを関連付ける必要があります。link:create-link.html["既存のリンクを関連付ける方法、または新しいリンクを作成して関連付ける方法を学びます"]。リンクを関連付けたら、このタスクに戻ってください。
+** 選択したプロトコルのアクセスを設定する必要があります：SMB/CIFS、NFS、またはiSCSI。
+
+
+
+
+
+
+[[create-a-volume]]
+== ボリュームの作成
+
+Workload Factoryコンソールからボリュームを作成できます。また、CodeboxでREST APIを使用して、ボリュームの作成を自動化することもできます。link:../admin/use-codebox.html#how-to-use-codebox["Codeboxを使用した自動化の方法について学習します"]。
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *OCI NetApp ストレージサービス* を選択します。
+. 「ボリュームの作成」を選択します。
+. 「ボリュームの作成」ページの「一般詳細」で、以下の情報を入力してください：
++
+** *ストレージプールの詳細*：
++
+*** *テナント*：ボリュームを作成するテナントを選択します。
+*** *リージョン*：ボリュームを作成するリージョンを選択してください。
+*** *ストレージプール名*：ボリュームを作成するストレージプールを選択します。
+
+
+** *ボリュームの詳細*：
+** *ボリューム名*：ボリュームの名前を入力してください。
+** *ストレージVM名*：ボリュームをホストするストレージVMを選択します。
+** *ボリューム スタイル*：*FlexVol*または*FlexGroup*ボリュームを選択します。
++
+*** _FlexVol volume_は、ONTAPの論理ストレージの一種で、データを管理できます。FlexVolボリュームスタイルはデフォルトで選択されています。
+*** _FlexGroupボリューム_は、高いパフォーマンスとともに自動負荷分散と拡張性を提供するスケールアウトNASコンテナです。これは、トラフィックを透過的に共有する複数のメンバーボリューム（構成要素）で構成されています。
+
+
+** *ボリュームサイズ*：ボリュームサイズと単位を入力してください。
+
+
+. 効率性と保護の項目で、以下の詳細を入力してください：
++
+** *Snapshotポリシー*：スナップショットの頻度と保持期間を指定するには、Snapshotポリシーを選択します。既存のスナップショット ポリシーを表示するには、link:create-link.html["リンクを関連付ける"]。
+
+
+. 詳細設定で、以下の情報を入力してください。このセクションの項目は、選択したボリュームスタイルによって異なります。
++
+** *ジャンクション パス*：ボリュームがマウントされるストレージVMのネームスペース内の場所を入力します。デフォルトのジャンクション パスは `/<volume-name>`です。
+** *アグリゲート名*：FlexVolボリュームのみ。新しいボリュームをホストするアグリゲートを選択します。
+** *アグリゲート リスト*：FlexGroupボリュームのみ。アグリゲートを追加または削除します。アグリゲートの最小数は1です。
+** *構成要素の数*：FlexGroupボリュームのみ。アグリゲートあたりの構成要素の数を入力してください。
+
+
+. 「作成」を選択します。
+
+
+.関連情報
+* link:view-volume-details.html["OCI NSSボリュームの詳細を表示"]
+* link:manage-volume-capacity.html["OCI NSSボリューム容量の管理"]
+* link:manage-volume-settings.html["OCI NSSボリューム設定の管理"]
+* link:delete-volume.html["OCI NSSボリュームを削除します"]
+

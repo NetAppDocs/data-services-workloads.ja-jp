@@ -1,0 +1,71 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-volume-capacity.html 
+keywords: volume size, adjust volume capacity, volume autogrow, set volume autogrow, manage volume capacity, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: OCI NetApp ストレージサービスのボリュームサイズを手動で調整するか、NetApp Workload Factoryでボリュームの自動拡張を有効にします。 
+---
+= OCI NetApp Storage Serviceのボリューム容量をNetApp Workload Factoryで管理する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）のボリューム容量は、ニーズの変化に合わせてNetApp Workload Factoryで調整できます。ボリュームサイズを手動で増減するか、ボリュームの自動拡張をオンにして、Workload Factoryに容量管理を任せることができます。
+
+
+
+[[set-volume-autogrow]]
+== ボリュームの自動拡張を設定
+
+ボリュームの自動拡張をオンにして、Workload Factory にボリューム容量の管理を任せることができます。いつでも無効にできます。
+
+
+NOTE: iSCSIボリュームでは、ボリュームの自動拡張はサポートされていません。
+
+.開始する前に
+* Workload Factoryでlink:add-credentials-oci.html["_operations and remediation_権限ポリシーで資格情報を付与する"^]する必要があります。
+* ボリュームの自動拡張を有効にするには、リンクを関連付ける必要があります。link:create-link.html["既存のリンクを関連付ける方法、または新しいリンクを作成して関連付ける方法を学びます"^]。リンクを関連付けたら、このタスクに戻ってください。
+
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* を選択します。
+. 変更したいボリュームのアクションメニューを選択してください。
+. *基本アクション*を選択し、*ボリュームの自動拡張を設定*を選択します。
+. 自動拡張設定ダイアログで、ボリュームの自動拡張を有効にし、ボリュームが最大サイズに達するまで自動的にボリューム容量を拡張します。この機能は、増加するデータ使用量に対応し、中断のない運用を保証します。
++
+ボリュームの最大拡張サイズと単位を指定します。最大拡張サイズは、現在のボリュームサイズより小さくすることはできません。
+
+. 「適用」を選択します。
+
+
+
+
+[[adjust-volume-capacity-manually]]
+== ボリューム容量を手動で調整する
+
+ボリュームのプロビジョニングサイズを増減することで、ボリューム容量を調整できます。
+
+iSCSI LUNの場合、ボリュームのサイズを増やすと、ホストLUNのサイズも増加します。ボリューム容量を増やした後は、ホストオペレーティングシステムが提供する手順に従って、LUNの新しいサイズを検出し、LUNのファイルシステムを拡張してください。
+
+ボリュームサイズの縮小は、NFSおよびSMB/CIFSボリュームでのみサポートされています。
+
+.開始する前に
+* Workload Factoryでlink:add-credentials-oci.html["_operations and remediation_権限ポリシーで資格情報を付与する"^]する必要があります。
+* ボリューム容量を調整するには、リンクを関連付ける必要があります。link:create-link.html["既存のリンクを関連付ける方法、または新しいリンクを作成して関連付ける方法を学びます"^]。リンクを関連付けたら、このタスクに戻ってください。
+
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* を選択します。
+. 変更したいボリュームのアクションメニューを選択してください。
+. *基本操作*を選択し、次に*ボリューム容量の調整*を選択します。
+. ボリューム容量の調整ダイアログで、*プロビジョニング済み容量*と単位を設定します。
+. 変更を適用するには、*調整*を選択します。
+
+
+.関連情報
+* link:manage-storage-pool-capacity.html["OCI NSSストレージプールの容量とinodeを管理する"]
+* link:manage-volume-settings.html["OCI NSSボリューム設定の管理"]
+

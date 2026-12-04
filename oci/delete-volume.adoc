@@ -1,0 +1,48 @@
+---
+sidebar: sidebar 
+permalink: oci/delete-volume.html 
+keywords: delete volume, volume deletion, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: レプリケーション関係を削除してクローンを分割したあと、NetApp Workload FactoryのOCI NetApp Storage Serviceストレージプールから不要なボリュームを削除します。 
+---
+= NetApp Workload FactoryでOCI NetAppストレージサービス ボリュームを削除する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Workload Factory で、スペースを解放するために、Oracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ストレージプールから不要になったボリュームを削除します。この操作は元に戻すことはできません。
+
+.タスク概要
+ボリュームを削除すると、そのボリュームのローカルスナップショットはすべて完全に削除されます。
+
+レプリケーション関係が切断されるのを避けるため、ボリュームを削除する前に、このボリュームに対する既存のレプリケーション関係をすべて削除することをお勧めします。
+
+不変ファイルやスナップショットを含むボリュームは、保持期間が終了するまで削除できません。
+
+クローンが存在する親ボリュームは、すべてのクローンが削除されるまで削除できません。
+
+.開始する前に
+ボリュームを削除する前に、以下のタスクを完了してください：
+
+* 資格情報：Workload Factoryでlink:add-credentials-oci.html["_作成および削除_のアクセス許可ポリシーで認証情報を付与する"^]する必要があります。
+* レプリケーション関係：ボリュームを削除する前に、このボリュームの既存のレプリケーション関係をすべて削除してください。そうすることで、破損した関係が残らないようにします。
+* クローン：クローンが存在する親ボリュームは削除できません。まず親ボリュームからlink:split-cloned-volume.html["クローンを分割"]。
+
+
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *OCI NetApp ストレージサービス* を選択します。
+. 削除するボリュームのアクションメニューを選択します。
+. *基本操作*を選択し、次に*ボリュームの削除*を選択します。
+. 「ボリュームの削除」ダイアログで、次の操作を行います：
++
+.. ボリューム削除に関する情報を確認し、*続行*を選択します。
+.. ボリュームを削除するには、「delete」と入力してください。
+.. 確定するには*削除*を選択してください。
+
+
+
+
+.結果
+Workload Factory はボリュームを削除し、ボリュームエクスプローラーから削除します。

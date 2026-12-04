@@ -37,6 +37,10 @@ sidebar:
       entries:
       - title: FSx for ONTAPについて
         url: "/fsx-storage/learn-fsx-ontap.html"
+      - title: FSx for ONTAP のクイックスタート
+        url: "/fsx-storage/quick-start-fsx.html"
+      - title: Workload FactoryアカウントにAWS認証情報を追加する
+        url: "/fsx-storage/add-credentials.html"
       - title: コスト削減効果の確認
         url: "/fsx-storage/explore-savings.html"
       - title: ストレージリソースを作成する
@@ -337,25 +341,63 @@ sidebar:
         url: "/oci/learn-about-oci.html"
       - title: OCI NetApp ストレージサービスのクイックスタート
         url: "/oci/quick-start-oci.html"
-      - title: OCI認証情報を追加する
+      - title: Workload FactoryアカウントにOCI認証情報を追加します
         url: "/oci/add-credentials-oci.html"
-      - title: OCIストレージシステムの検出
+      - title: OCIストレージプールの検出
         url: "/oci/create-discover-systems.html"
-      - title: OCIストレージシステムに接続する
+      - title: ストレージリソースを作成する
+        entries:
+        - title: ストレージVMを作成する
+          url: "/oci/create-storage-vm.html"
+        - title: ボリュームの作成
+          url: "/oci/create-volume.html"
+      - title: リンクを使用してストレージシステムに接続する
         url: "/oci/create-link.html"
+      - title: データにアクセスする
+        url: "/oci/access-data.html"
     - title: データの保護
       entries:
+      - title: スナップショットポリシーの管理
+        url: "/oci/manage-snapshot-policy.html"
+      - title: ボリュームをクローニングする
+        url: "/oci/clone-volume.html"
       - title: データを保護するためのcyber vaultを作成する
         url: "/oci/create-cyber-vault.html"
-    - title: OCI NetApp ストレージサービスリソースの管理
+    - title: Workload Factory で OCI NetApp ストレージサービスを管理する
       entries:
-      - title: OCI NetAppストレージサービスの構成分析
-        url: "/oci/configuration-analysis.html"
-      - title: OCI NetAppストレージサービスの構成を改善する
-        url: "/oci/improve-configurations.html"
+      - title: ストレージプールのベストプラクティスを導入する
+        entries:
+        - title: OCI NetAppストレージサービスの構成分析
+          url: "/oci/configuration-analysis.html"
+        - title: 適切に設計されたストレージプール構成を実装する
+          url: "/oci/improve-configurations.html"
+      - title: ボリュームの管理
+        entries:
+        - title: ボリュームの詳細を表示
+          url: "/oci/view-volume-details.html"
+        - title: ボリューム容量の管理
+          url: "/oci/manage-volume-capacity.html"
+        - title: ボリューム設定を管理する
+          url: "/oci/manage-volume-settings.html"
+        - title: 階層化ポリシーを変更する
+          url: "/oci/change-tiering-policy.html"
+        - title: NFS エクスポート ポリシーを管理する
+          url: "/oci/manage-nfs-export-policy.html"
+        - title: SMB/CIFS共有の管理
+          url: "/oci/manage-cifs-share.html"
+        - title: クローンボリュームを分割する
+          url: "/oci/split-cloned-volume.html"
+        - title: ボリュームを削除する
+          url: "/oci/delete-volume.html"
+      - title: ストレージプールを管理する
+        entries:
+        - title: ストレージプールの容量とinodeを管理する
+          url: "/oci/manage-storage-pool-capacity.html"
+        - title: ストレージプール設定の管理
+          url: "/oci/manage-system-settings.html"
     - title: 参照先
       entries:
-      - title: OCI NetApp ストレージサービスの権限リファレンス
+      - title: OCI NetApp ストレージサービスの権限
         url: "/oci/permissions-oci.html"
   - title: Workload Factoryの管理
     entries:

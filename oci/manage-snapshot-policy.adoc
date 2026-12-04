@@ -1,0 +1,57 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-snapshot-policy.html 
+keywords: assign snapshot policy, change snapshot policy, remove snapshot policy, snapshot policies, snapshot schedule, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: OCI NetApp Storage Serviceボリュームにスナップショットポリシーを割り当てるか、ポリシーを削除する作業をNetApp Workload Factoryで行い、システムがボリュームのスケジュールされたスナップショットを作成するようにします。 
+---
+= OCI NetApp ストレージサービス ボリュームのスナップショット ポリシーを管理する
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+NetApp Workload FactoryでOracle Cloud Infrastructure NetApp Storage Service（OCI NSS）ボリュームにスナップショットポリシーを割り当てて、ボリュームのスケジュールされたスナップショットを作成します。スナップショットポリシーは、システムがボリュームのスナップショットを作成する方法を定義します。
+
+OCI NSSストレージプール内のボリュームに対するスナップショットポリシーは、ストレージVMレベルで管理されます。
+
+
+
+[[assign-a-snapshot-policy-to-a-volume]]
+== ボリュームにSnapshotポリシーを割り当てる
+
+Snapshotポリシーを単一のボリュームに割り当てることで、そのボリュームのスケジュールされたSnapshotを作成できます。
+
+.開始する前に
+* Workload Factoryでlink:add-credentials-oci.html["_operations and remediation_権限ポリシーで資格情報を付与する"^]する必要があります。
+* スナップショットポリシーを割り当てるには、リンクを関連付ける必要があります。link:create-link.html["既存のリンクを関連付ける方法、または新しいリンクを作成して関連付ける方法を学びます"^]。リンクを関連付けたら、このタスクに戻ってください。
+
+
+[[assign-snapshot-policy]]
+.手順
+. link:https://console.netapp.com["NetApp Console"^]にログインします。
+. メニュー image:workloads-menu-icon.png["ハンバーガーメニューアイコンは、Workload Factoryのメニュー項目であるWorkloadsに移動するために使用します"] から、*ワークロード* > *ボリュームエクスプローラー* > *OCI NetApp ストレージサービス* を選択します。
+. スナップショットポリシーを割り当てるボリュームのアクションメニューを選択します。
+. *詳細操作*を選択し、次に*スナップショットポリシーの割り当て*を選択します。
+. スナップショットポリシーの割り当てダイアログで、ボリュームに割り当てるスナップショットポリシーを選択し、ポリシーのスケジュールを確認します。
+. *割り当て*を選択します。
+
+
+.結果
+Snapshotポリシーがボリュームに割り当てられています。
+
+
+
+[[remove-a-snapshot-policy-from-a-volume]]
+== ボリュームからSnapshotポリシーを削除する
+
+ボリュームの定期的なスナップショットが不要になった場合は、ボリュームからスナップショットポリシーを削除してください。
+
+.手順
+. 「スナップショットポリシーの割り当て」ダイアログが開くまで、<<assign-snapshot-policy,ボリュームにスナップショットポリシーを割り当てる>>の手順に従います。
+. Snapshotポリシーの割り当てダイアログで、*なし*を選択してSnapshotポリシーを削除します。
+. *割り当て*を選択します。
+
+
+.結果
+Snapshotポリシーがボリュームから削除されます。
